@@ -362,6 +362,7 @@ const rptSvg=vi=>{const L=vi?{k1:"Đã thanh toán",k2:"Đang xử lý",k3:"Bị
 const bars=[["A",.02,1],["B",1,1],["C",.95,2],["D",1,1],["E",.02,2],["F",.9,2]].map((b,i)=>{const h=Math.round(b[1]*78);return `<rect x="${344+i*48}" y="${240-h}" width="34" height="${h}" rx="4" fill="${b[2]===1?"#7aa24f":"#26301f"}"/><text x="${361+i*48}" y="254" font-size="9" text-anchor="middle" fill="#394633" font-family="sans-serif">${b[0]}</text>`}).join("");
 const kp=[[L.k1,"233.900.000",16,"#26301f"],[L.k2,"0",16+98,"#46702f"],[L.k3,"12.750.000",16+196,"#b9702a"]].map(([a,b,x,c])=>`<rect x="${x}" y="52" width="90" height="62" rx="10" fill="#e2eacd"/><text x="${x+8}" y="70" font-size="9" fill="#394633" font-family="sans-serif">${a}</text><text x="${x+8}" y="98" font-size="${b.length>3?13:20}" font-weight="800" fill="${c}" font-family="sans-serif">${b}</text>`).join("");
 return `<svg viewBox="0 0 640 290" role="img" aria-label="${L.cap}" style="width:100%;height:auto;display:block;border-radius:14px;margin-bottom:10px"><rect width="640" height="290" rx="16" fill="#fbfaf1" stroke="#d3dabf"/><text x="16" y="30" font-size="15" font-weight="800" fill="#26301f" font-family="sans-serif">${vi?"BÁO CÁO PHÂN BỔ CHI PHÍ":"COST ALLOCATION REPORT"}</text>${kp}<text x="16" y="146" font-size="11" font-weight="700" fill="#26301f" font-family="sans-serif">${vi?"Theo khoản mục":"By category"}</text><rect x="16" y="154" width="290" height="20" fill="#26301f"/><text x="24" y="168" font-size="10" fill="#fff" font-family="sans-serif">${vi?"Khoản mục":"Category"}</text><text x="296" y="168" font-size="10" fill="#fff" text-anchor="end" font-family="sans-serif">${vi?"Tổng chi":"Total"}</text><text x="24" y="192" font-size="11" fill="#394633" font-family="sans-serif">${L.c1}</text><text x="296" y="192" font-size="11" text-anchor="end" fill="#394633" font-family="sans-serif">122.600.000</text><text x="24" y="214" font-size="11" fill="#394633" font-family="sans-serif">${L.c2}</text><text x="296" y="214" font-size="11" text-anchor="end" fill="#394633" font-family="sans-serif">111.300.000</text><text x="336" y="146" font-size="11" font-weight="700" fill="#26301f" font-family="sans-serif">${L.ch}</text>${bars}<text x="16" y="278" font-size="10" fill="#657260" font-family="sans-serif">${L.cap}</text></svg>`};const INDUSTRIES = {
+ thep:{name:"Gia công thép",color:"#4a6a8a"},
  fnb:{name:"F&B",color:"#a0662b"},
   noithat:{name:"Nội thất",color:"#1f8a52"},
   ketoan:{name:"Kế toán – thuế",color:"#3b78b5"},
@@ -372,7 +373,8 @@ return `<svg viewBox="0 0 640 290" role="img" aria-label="${L.cap}" style="width
 };
 /* role: 1 = trực tiếp phụ trách, 2 = phối hợp, 3 = hỗ trợ, 0 = chưa điền */
 const META = {
-  fnb:{short:"Chuỗi tiệm bánh & pizza",scale:"3 tiệm",role:1,mods:"Quy trình (Workflow), tiện ích Chrome",deep:true},
+  thep:{short:"Công ty gia công khung thép",scale:"Đơn nhiều dòng sản phẩm",role:1,mods:"Quy trình (Workflow), Apps Script",deep:true},
+ fnb:{short:"Chuỗi tiệm bánh & pizza",scale:"3 tiệm",role:1,mods:"Quy trình (Workflow), tiện ích Chrome",deep:true},
   noithat:{short:"Công ty nội thất",scale:"~10 người, ~15 công trình cùng lúc",role:1,mods:"Quản lý dự án (Wework)",deep:true},
   ketoan:{short:"Văn phòng kế toán – thuế",scale:"121 công ty khách, 14 nhóm kế toán",role:1,mods:"Quản lý dự án (Wework)",deep:true},
   bds:{short:"Công ty bất động sản",scale:"Phân bổ tạm ứng cho nhiều dự án",role:3,mods:"Báo cáo ngoài Base (bảng tính)",deep:true},
@@ -389,6 +391,30 @@ const SK = [
  ["Tài liệu & hướng dẫn","Hướng dẫn có ảnh khoanh nút, video, bản tổng kết buổi họp có người – việc – hạn."],
  ["Đào tạo & go-live","Hướng dẫn theo vai trò, thu phản hồi sau buổi đào tạo."]
 ];const CASES = [
+{
+ ind:"thep",
+ title:"Một đơn nhiều dòng sản phẩm, mỗi loại làm một kiểu: theo dõi sản xuất theo đơn và theo từng mã sản phẩm",
+ ctx:"Một công ty gia công khung thép. Một đơn hàng gồm nhiều dòng sản phẩm, mỗi dòng có độ ưu tiên khác nhau.",
+ chips:["Một đơn nhiều dòng sản phẩm","2 cấp quy trình","Tự nhảy qua công đoạn không cần","Base Workflow + Apps Script"],
+ problem:"Muốn quản lý được toàn bộ hoạt động sản xuất thì một quy trình chạy theo đơn là chưa đủ: trong cùng một đơn, có sản phẩm cần cắt rồi uốn, có sản phẩm chỉ cần uốn rồi hàn.",
+ spot:[
+  "<b>Đơn hàng và sản phẩm là hai thứ cần theo dõi khác nhau.</b> Đơn cho biết giao cho ai, còn đường đi trong xưởng là của từng sản phẩm.",
+  "<b>Không phải sản phẩm nào cũng qua đủ công đoạn,</b> nên ép chung một quy trình thì không biết từng món đang ở đâu."
+ ],
+ did:[
+  "Bước đầu dựng quy trình <b>quản lý sản xuất theo đơn hàng</b>.",
+  "Sau đó làm thêm một quy trình <b>sản xuất theo mã sản phẩm</b>, để mỗi sản phẩm chạy theo lộ trình công đoạn riêng.",
+  "Viết <b>Google Apps Script</b>: khi đơn vào bước sản xuất, tự tách mỗi mã sản phẩm thành một phiếu riêng, chép sẵn công đoạn cần làm, tổ uốn và ghi chú.",
+  "Phiếu đi theo thứ tự Phôi → Cắt → Uốn → Hàn → Sơn → Kiểm hàng và <b>tự nhảy qua công đoạn mã đó không cần</b>. Đủ hết các mã thì đơn tự chuyển sang Xuất hàng."
+ ],
+ visual:"steel",
+ quote:null,
+ outs:["Quy trình quản lý sản xuất theo đơn hàng","Quy trình sản xuất theo mã sản phẩm, có nhảy công đoạn","Apps Script tự tách đơn thành phiếu theo mã"],
+ result:"Đã chạy thử trọn luồng trên tài khoản demo: theo dõi được sản xuất ở hai cấp, theo đơn hàng và theo từng mã sản phẩm.",
+ lesson:"Khi trong một đơn có nhiều đường đi khác nhau, mình tách quy trình theo đúng thứ cần theo dõi thay vì nhồi tất cả vào một luồng.",
+ tech:[],
+ outcome:false
+},
 {
  ind:"fnb",
  title:"Đơn bánh ghi sổ tay ở từng tiệm: thêm bảng đơn theo hạn cần bánh ngay trên Base",
@@ -592,9 +618,10 @@ const TOOLS = [
 /* ============ ENGLISH OVERLAY ============ */
 let LANG=(()=>{try{return localStorage.getItem("lang")}catch(e){return null}})()||"en";
 const T=(vi,en)=>LANG==="en"?en:vi;
-const INDUSTRIES_EN={fnb:"F&B",noithat:"Interior design",ketoan:"Accounting & tax",bds:"Real estate",xnk:"Manufacturing & export",thucpham:"Food",xaydung:"Construction"};
+const INDUSTRIES_EN={thep:"Steel fabrication",fnb:"F&B",noithat:"Interior design",ketoan:"Accounting & tax",bds:"Real estate",xnk:"Manufacturing & export",thucpham:"Food",xaydung:"Construction"};
 const ROLE_EN={1:"Led",2:"Collaborated",3:"Support"};
 const META_EN={
+ thep:{short:"Steel frame fabricator",scale:"Multi-line orders",mods:"Workflows, Apps Script"},
  fnb:{short:"Bakery & pizza chain",scale:"3 shops",mods:"Workflows, Chrome extension"},
  noithat:{short:"Interior design firm",scale:"~10 people, ~15 projects running at once",mods:"Project management (Wework)"},
  ketoan:{short:"Accounting & tax office",scale:"121 client companies, 14 accounting teams",mods:"Project management (Wework)"},
@@ -604,6 +631,27 @@ const META_EN={
  thucpham:{short:"Bakery (demo)",scale:"25 items, 7 suppliers (sample data)",mods:"Purchasing workflow (BPM)"}
 };
 const CASES_EN=[
+{
+ title:"One order, many product lines, each made differently: tracking production by order and by product code",
+ ctx:"A steel frame fabrication company. One order contains several product lines, each with its own priority.",
+ chips:["Many product lines per order","2 workflow levels","Skips unneeded operations","Base Workflow + Apps Script"],
+ problem:"Managing the whole production floor takes more than one workflow per order: within the same order, some products need cutting then bending, others only bending then welding.",
+ spot:[
+  "<b>Orders and products need to be tracked differently.</b> The order says who it is for; the route through the workshop belongs to each product.",
+  "<b>Not every product goes through every operation,</b> so forcing them into one workflow hides where each item is."
+ ],
+ did:[
+  "First built a workflow to <b>manage production by order</b>.",
+  "Then added a second workflow for <b>production by product code</b>, so each product follows its own route of operations.",
+  "Wrote <b>Google Apps Script</b>: when an order reaches production, it splits each product code into its own ticket, with the required operations, bending team and notes copied over.",
+  "Each ticket follows Prep → Cut → Bend → Weld → Paint → Check and <b>skips the operations that code does not need</b>. Once every code is done, the order moves to Shipping by itself."
+ ],
+ quote:null,
+ outs:["Production workflow by order","Production workflow by product code, with operation skipping","Apps Script that splits an order into one ticket per code"],
+ result:"Tested end to end on a demo account: production can be tracked at two levels, by order and by product code.",
+ lesson:"When one order contains several different routes, I split the workflow around what actually needs tracking instead of forcing everything into one flow.",
+ tech:[]
+},
 {
  title:"Cake orders written in a notebook at each shop: added a due-time order board on top of Base",
  ctx:"An F&B chain of 3 shops (2 bakeries, 1 pizza shop). Customers order through Facebook, Instagram and TikTok, one app each; cake orders are written in a notebook at each shop.",
@@ -787,12 +835,19 @@ const $=s=>document.querySelector(s);
 const todo=t=>`<span class="todo">✎ ${t}</span>`;
 const LINKS={email:"quynhvt2309@gmail.com",linkedin:"https://www.linkedin.com/in/quynhvuciao",cv:"CV_VuThuyQuynh_SO.pdf",drive:"https://drive.google.com/drive/folders/1pOYiuXgDH9BMdtXX4zYOn4P_96k7_O9z?usp=drive_link",drivePlacement:"https://drive.google.com/drive/folders/1iOIR_lw7cLDLEIJj_zbgQyyTH_JStP9i?usp=drive_link",driveClass:"https://drive.google.com/drive/folders/1JhfLzVPYYhZiLVJKSXDx8fA9Z7OJHFt2?usp=drive_link",drivePayroll:"https://drive.google.com/drive/folders/1qPAGuq_F9NsZgsuypeIGNsRs7yKONgpv?usp=drive_link"};
 const BRIEF={
+ thep:{vi:["Một đơn có nhiều dòng sản phẩm, độ ưu tiên và công đoạn khác nhau.","Tách hai quy trình: theo đơn hàng và theo mã sản phẩm, kèm Apps Script.","Đã chạy thử trên tài khoản demo, theo dõi được cả đơn và từng mã."],en:["One order holds many product lines with different priorities and operations.","Split into two workflows, by order and by product code, plus Apps Script.","Tested on a demo account, tracking both the order and each code."]},
  fnb:{vi:["Đơn bánh ghi sổ tay ở từng tiệm, không có chỗ nào xem được đơn nào sắp đến giờ.","Lập lộ trình triển khai, đưa đơn lên Base Workflow và tự làm tiện ích bảng đơn theo hạn cần bánh.","Tiện ích đã làm xong; dự án đang triển khai."],en:["Cake orders were written down per shop, with no place showing which was due next.","Planned the rollout, put orders on Base Workflow and built a due-time order board extension.","The extension is finished; the rollout is in progress."]},
  noithat:{vi:["Việc giao lẻ tẻ, chưa có bảng tổng nên không ai nhìn một chỗ mà biết công trình nào đang kẹt ở bước nào.","Mỗi công trình một không gian riêng trên Base, thêm một bảng tổng 7 bước, mỗi công trình là một thẻ kéo qua các cột.","Khách đã đưa vào dùng."],en:["Work was handed out piecemeal with no overall board, so nobody could see which project was stuck at which step.","One workspace per project on Base, plus an overview board with 7 steps where each project is a card moved across columns.","The client has put it into use."]},
  ketoan:{vi:["Phương án (mỗi công ty một dự án) đã chốt từ lúc bán hàng. Nhập được, nhưng mình thấy khó dùng lâu.","Làm theo phương án đã chốt, song song chuẩn bị phương án quản lý theo từng kế toán, việc lặp hằng tháng có checklist, cuối cùng manager kiểm file.","Khách chấp nhận phương án mới. Đưa lên 121 công ty của 14 nhóm kế toán, ghi rõ lý do 61 trường hợp chưa nhập."],en:["A plan (one project per company) was locked at the sales stage. It imports fine, but I doubted it would stay usable.","Followed the agreed plan while preparing an alternative: management by accountant, recurring monthly checklists, and a final manager check on the file.","The client accepted the new plan. 121 companies across 14 accounting teams loaded, with the reason for each of the 61 skipped records."]},
  bds:{vi:["Một khoản ứng phải chia cho nhiều dự án, còn Base chưa tính được cách chia này.","Lấy dữ liệu ra bảng tính ngoài Base và dựng báo cáo phân bổ chi phí đúng cách công ty chia.","Đội kế toán và ban lãnh đạo dùng báo cáo, dữ liệu gốc vẫn nằm trên Base."],en:["One advance has to be split across many projects, and Base could not yet calculate that split.","Pulled the data into a spreadsheet outside Base and built a cost allocation report that follows how the company divides costs.","The accounting team and management use the report, while the source data stays on Base."]},
  xnk:{vi:["Bán hàng và xử lý đơn nằm ở hai phần mềm tách rời, việc báo tay qua lại và nhập dữ liệu hai lần.","Viết bản phân tích giá trị cho phòng Filler, dựng quy trình theo từng phòng, tự viết công cụ chuyển 10 quy trình.","Bản thử gọn hơn gần một nửa số khối (27→14, 26→13), 10 quy trình chuyển sang hệ thống mới, có hướng dẫn nối bán hàng sang xử lý đơn."],en:["Sales and order handling lived in two separate tools, with hand-reported work and data entered twice.","Wrote a value analysis for the Filler department, built the workflows per department, and built a tool to migrate 10 workflows.","Trial versions with nearly half the blocks (27→14, 26→13), 10 workflows moved to the new system, plus a guide linking sales to order handling."]}
 };
+function steelFlow(){
+ const box=(x,strong)=>`<span style="display:inline-block;border:1px solid var(--line);border-radius:10px;padding:5px 10px;font-size:13px;font-weight:600;background:${strong?"var(--sage2)":"#fff"}">${x}</span>`;
+ const ops=[T("Cắt","Cut"),T("Uốn","Bend"),T("Hàn","Weld"),T("Sơn","Paint")];
+ const route=(name,use)=>`<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px">${box(name,true)}${use.map(i=>`<span>→</span>${box(ops[i])}`).join("")}<span>→</span>${box(T("Kiểm hàng","Check"))}</div>`;
+ return `<div>${box(T("Quy trình theo đơn: một đơn, nhiều dòng sản phẩm","Order workflow: one order, many product lines"),true)}<div style="margin-left:18px;border-left:2px solid var(--line);padding-left:14px">${route(T("Sản phẩm A","Product A"),[0,1,2,3])}${route(T("Sản phẩm B","Product B"),[0,2])}${route(T("Sản phẩm C","Product C"),[1,3])}</div><p style="font-size:12px;color:var(--mut)">${T("Sơ đồ minh họa cách tách, không phải dữ liệu của khách.","Illustration of the split, not client data.")}</p></div>`;
+}
 const CS=()=>LANG==="en"?CASES.map((c,i)=>({...c,...CASES_EN[i]})):CASES;
 const MT=k=>LANG==="en"?{...META[k],...META_EN[k]}:META[k];
 const IN=k=>LANG==="en"?INDUSTRIES_EN[k]:INDUSTRIES[k].name;
@@ -931,6 +986,7 @@ function renderTop(){
  ${c.quote?row(T("Lời khách","Client quote"),`<p>${c.quote[0]}</p><p style="font-size:12px;color:var(--mut)">${c.quote[1]}</p>`):""}
  ${row(T("Điều mình nhận ra","What I noticed"),`<ul>${c.spot.map(x=>`<li>${x}</li>`).join("")}</ul>`)}
  ${row(T("Giải pháp","Solution"),`<ul>${c.did.map(x=>`<li>${x}</li>`).join("")}</ul>`)}
+ ${c.visual==="steel"?row(T("Minh họa","Illustration"),steelFlow()):""}
  ${c.visual==="bakery"?row(T("Minh họa","Illustration"),`<img src="img/demo-bakery.png" alt="${T("Bảng đơn theo hạn cần bánh","Due-time order board")}" style="width:100%;height:auto;border-radius:14px;border:1px solid var(--line)"><p style="font-size:12px;color:var(--mut)">${T("Ảnh chụp tiện ích với dữ liệu mẫu, tên tiệm đã đổi.","The extension shown with sample data; shop names changed.")}</p>`):""}
  ${c.visual==="kanban"?row(T("Minh họa","Illustration"),kanban()):""}
  ${row(T("Bàn giao & kết quả","Deliverables & result"),`${c.outs?`<ul>${c.outs.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}${c.result?`<p>${c.result}</p>`:""}${c.outcome?`<p><b>${T("Kết quả:","Outcome:")}</b> ${T("Khách đã đưa vào dùng.","The client has put it into use.")}</p>`:""}`)}
