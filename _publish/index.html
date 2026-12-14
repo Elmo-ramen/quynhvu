@@ -272,7 +272,12 @@ body{font-family:var(--sans);background:var(--cream)}
 .links::-webkit-scrollbar{display:none}
 .brand{padding:9px 14px;font-size:13.5px}.cta{padding:9px 14px;font-size:13px}.lang span{padding:5px 8px}
 html,body{overflow-x:hidden}
-}</style>
+}.cs .bf{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:4px}
+.cs .bf>div{background:var(--sage2);border-radius:14px;padding:12px 14px}
+.cs .bf small{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--c);margin-bottom:4px}
+.cs .bf p{font-size:13.5px;line-height:1.45;color:var(--ink)}
+@media(max-width:760px){.cs .bf{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 
@@ -344,7 +349,7 @@ html,body{overflow-x:hidden}
   <div class="hbtn" id="cbtn"></div>
 </section>
 
-<p class="note" data-en="Clients are anonymized. All figures come from real work; the self-built demo uses fake data and is labelled as such. Missing information is marked for completion.">Khách hàng đã ẩn danh. Mọi số liệu lấy từ công việc thật, riêng phần demo tự dựng dùng dữ liệu giả và được ghi rõ. Chỗ chưa có thông tin được đánh dấu để bổ sung.</p>
+<p class="note" data-en="Clients are anonymized. All figures come from real work; the self-built demo uses fake data and is labelled as such.">Khách hàng đã ẩn danh. Mọi số liệu lấy từ công việc thật, riêng phần demo tự dựng dùng dữ liệu giả và được ghi rõ.</p>
 </div>
 
 <script>
@@ -357,6 +362,7 @@ const rptSvg=vi=>{const L=vi?{k1:"Đã thanh toán",k2:"Đang xử lý",k3:"Bị
 const bars=[["A",.02,1],["B",1,1],["C",.95,2],["D",1,1],["E",.02,2],["F",.9,2]].map((b,i)=>{const h=Math.round(b[1]*78);return `<rect x="${344+i*48}" y="${240-h}" width="34" height="${h}" rx="4" fill="${b[2]===1?"#7aa24f":"#26301f"}"/><text x="${361+i*48}" y="254" font-size="9" text-anchor="middle" fill="#394633" font-family="sans-serif">${b[0]}</text>`}).join("");
 const kp=[[L.k1,"233.900.000",16,"#26301f"],[L.k2,"0",16+98,"#46702f"],[L.k3,"12.750.000",16+196,"#b9702a"]].map(([a,b,x,c])=>`<rect x="${x}" y="52" width="90" height="62" rx="10" fill="#e2eacd"/><text x="${x+8}" y="70" font-size="9" fill="#394633" font-family="sans-serif">${a}</text><text x="${x+8}" y="98" font-size="${b.length>3?13:20}" font-weight="800" fill="${c}" font-family="sans-serif">${b}</text>`).join("");
 return `<svg viewBox="0 0 640 290" role="img" aria-label="${L.cap}" style="width:100%;height:auto;display:block;border-radius:14px;margin-bottom:10px"><rect width="640" height="290" rx="16" fill="#fbfaf1" stroke="#d3dabf"/><text x="16" y="30" font-size="15" font-weight="800" fill="#26301f" font-family="sans-serif">${vi?"BÁO CÁO PHÂN BỔ CHI PHÍ":"COST ALLOCATION REPORT"}</text>${kp}<text x="16" y="146" font-size="11" font-weight="700" fill="#26301f" font-family="sans-serif">${vi?"Theo khoản mục":"By category"}</text><rect x="16" y="154" width="290" height="20" fill="#26301f"/><text x="24" y="168" font-size="10" fill="#fff" font-family="sans-serif">${vi?"Khoản mục":"Category"}</text><text x="296" y="168" font-size="10" fill="#fff" text-anchor="end" font-family="sans-serif">${vi?"Tổng chi":"Total"}</text><text x="24" y="192" font-size="11" fill="#394633" font-family="sans-serif">${L.c1}</text><text x="296" y="192" font-size="11" text-anchor="end" fill="#394633" font-family="sans-serif">122.600.000</text><text x="24" y="214" font-size="11" fill="#394633" font-family="sans-serif">${L.c2}</text><text x="296" y="214" font-size="11" text-anchor="end" fill="#394633" font-family="sans-serif">111.300.000</text><text x="336" y="146" font-size="11" font-weight="700" fill="#26301f" font-family="sans-serif">${L.ch}</text>${bars}<text x="16" y="278" font-size="10" fill="#657260" font-family="sans-serif">${L.cap}</text></svg>`};const INDUSTRIES = {
+ fnb:{name:"F&B",color:"#a0662b"},
   noithat:{name:"Nội thất",color:"#1f8a52"},
   ketoan:{name:"Kế toán – thuế",color:"#3b78b5"},
   bds:{name:"Bất động sản",color:"#b08a2e"},
@@ -366,6 +372,7 @@ return `<svg viewBox="0 0 640 290" role="img" aria-label="${L.cap}" style="width
 };
 /* role: 1 = trực tiếp phụ trách, 2 = phối hợp, 3 = hỗ trợ, 0 = chưa điền */
 const META = {
+  fnb:{short:"Chuỗi tiệm bánh & pizza",scale:"3 tiệm",role:1,mods:"Quy trình (Workflow), tiện ích Chrome",deep:true},
   noithat:{short:"Công ty nội thất",scale:"~10 người, ~15 công trình cùng lúc",role:1,mods:"Quản lý dự án (Wework)",deep:true},
   ketoan:{short:"Văn phòng kế toán – thuế",scale:"121 công ty khách, 14 nhóm kế toán",role:1,mods:"Quản lý dự án (Wework)",deep:true},
   bds:{short:"Công ty bất động sản",scale:"Phân bổ tạm ứng cho nhiều dự án",role:3,mods:"Báo cáo ngoài Base (bảng tính)",deep:true},
@@ -383,6 +390,31 @@ const SK = [
  ["Đào tạo & go-live","Hướng dẫn theo vai trò, thu phản hồi sau buổi đào tạo."]
 ];const CASES = [
 {
+ ind:"fnb",
+ title:"Đơn bánh ghi sổ tay ở từng tiệm: thêm bảng đơn theo hạn cần bánh ngay trên Base",
+ ctx:"Một chuỗi F&B gồm 3 tiệm (2 tiệm bánh, 1 tiệm pizza). Khách nhắn đặt bánh qua Facebook, Instagram, TikTok, mỗi kênh một app; đơn bánh ghi sổ tay ở từng tiệm.",
+ chips:["3 tiệm","Lộ trình 8 ngày, 4 buổi làm việc","5 nhóm đầu ra, 13 sản phẩm bàn giao","Tự làm tiện ích Chrome"],
+ problem:"Đơn chốt qua tin nhắn nhưng ghi sổ tay ở từng tiệm, nên không có một chỗ nhìn được đơn nào cần giao trước, đơn nào phải làm từ tối hôm trước. Chủ cũng chưa đo được quảng cáo mang về bao nhiêu khách.",
+ spot:[
+  "<b>Thứ tiệm cần là hạn cần bánh,</b> không phải thứ tự tạo đơn. Bảng phải xếp theo giờ giao và đếm ngược.",
+  "<b>Đơn buổi sáng phải làm từ tối trước,</b> nên chỉ nhìn giờ giao là báo trễ. Các đơn này được báo đỏ từ trưa hôm trước.",
+  "<b>Bếp và quầy cần nhìn khác nhau:</b> bếp cần tổng số từng món theo khung giờ, quầy cần chi tiết từng đơn."
+ ],
+ did:[
+  "Lập lộ trình triển khai 8 ngày thành một trang web để khách theo dõi: đích đến, 5 nhóm đầu ra, tiêu chí nghiệm thu và lịch từng buổi.",
+  "Đưa đơn bánh lên Base Workflow theo các bước: chi nhánh nhận thông tin, bếp làm bánh, giao bánh và thu tiền.",
+  "Tự làm tiện ích Chrome <b>bảng đơn theo hạn cần bánh</b>: đếm ngược và đổi màu theo độ gấp, lọc theo tiệm và khung giờ, gom số lượng từng món cho bếp, mở phiếu và chuyển bước ngay trên bảng.",
+  "Làm thêm bản web cho iPad trên Google Apps Script, nhận đơn từ Base Workflow."
+ ],
+ visual:"bakery",
+ quote:null,
+ outs:["Trang lộ trình triển khai","Tiện ích Chrome và bản web cho iPad","Tài liệu hướng dẫn thiết lập và sử dụng"],
+ result:"Tiện ích đã làm xong. Dự án đang trong giai đoạn triển khai, chưa có số liệu sau khi dùng.",
+ lesson:"Khi màn hình có sẵn không trả lời được câu người dùng hỏi mỗi ngày (đơn nào phải làm trước), mình làm một lớp hiển thị riêng trên dữ liệu đang có, không bắt họ nhập thêm ở nơi khác.",
+ tech:["Tiện ích đọc đơn từ Base Workflow bằng phiên đăng nhập đang mở; chuyển bước có hỏi xác nhận và dừng nếu người khác đã chuyển trước.","Bản web nhận đơn qua webhook, lưu trên Google Sheets, mỗi đơn một dòng theo mã đơn."],
+ outcome:false
+},
+{
  ind:"noithat",
  title:"Giao việc lung tung, chưa có bảng tổng theo dõi tiến độ: mỗi công trình một không gian, thêm một bảng tổng 7 bước",
  ctx:"Một công ty thiết kế và giám sát thi công nội thất nhà ở, khoảng 15–20 người. Trước đây họ dùng một công cụ quản lý có tính phí, rồi bỏ và quay lại nhắn tin Zalo. Họ mua giải pháp của mình vì chi phí thấp hơn.",
@@ -391,7 +423,6 @@ const SK = [
  spot:[
   "<b>Thiếu một màn hình chung.</b> Không có bảng tổng nên mỗi việc được giao riêng lẻ lúc phát sinh. Chủ công ty không thấy công trình nào đang kẹt ở đâu cho đến khi trễ.",
   "<b>Hạn viết cạnh việc thì không ai nhắc.</b> Ở công cụ cũ hạn chỉ là chữ ghi chú. Ở phần mềm của mình hạn là một trường thật, quá hạn thì báo đỏ.",
-  "Trước buổi gặp, mình chỉ có thông tin bán hàng và một tấm ảnh chụp công cụ cũ. Từ đó mình vẽ được các giai đoạn của họ và tìm ra <b>6 chỗ thông tin tự mâu thuẫn</b> (ví dụ họ nói 5–10 dự án nhưng ảnh cho thấy khoảng 34).",
   "Mình đoán họ bỏ công cụ cũ vì phải ghi việc ở hai nơi. Trong buổi họp mình hỏi thẳng và <b>đoán sai</b>: họ bỏ vì số công trình tăng nên khó tìm, và bản miễn phí hết hạn."
  ],
  did:[
@@ -561,9 +592,10 @@ const TOOLS = [
 /* ============ ENGLISH OVERLAY ============ */
 let LANG=(()=>{try{return localStorage.getItem("lang")}catch(e){return null}})()||"en";
 const T=(vi,en)=>LANG==="en"?en:vi;
-const INDUSTRIES_EN={noithat:"Interior design",ketoan:"Accounting & tax",bds:"Real estate",xnk:"Manufacturing & export",thucpham:"Food",xaydung:"Construction"};
+const INDUSTRIES_EN={fnb:"F&B",noithat:"Interior design",ketoan:"Accounting & tax",bds:"Real estate",xnk:"Manufacturing & export",thucpham:"Food",xaydung:"Construction"};
 const ROLE_EN={1:"Led",2:"Collaborated",3:"Support"};
 const META_EN={
+ fnb:{short:"Bakery & pizza chain",scale:"3 shops",mods:"Workflows, Chrome extension"},
  noithat:{short:"Interior design firm",scale:"~10 people, ~15 projects running at once",mods:"Project management (Wework)"},
  ketoan:{short:"Accounting & tax office",scale:"121 client companies, 14 accounting teams",mods:"Project management (Wework)"},
  bds:{short:"Real estate company",scale:"Advances split across projects",mods:"External report (spreadsheet)"},
@@ -572,6 +604,28 @@ const META_EN={
  thucpham:{short:"Bakery (demo)",scale:"25 items, 7 suppliers (sample data)",mods:"Purchasing workflow (BPM)"}
 };
 const CASES_EN=[
+{
+ title:"Cake orders written in a notebook at each shop: added a due-time order board on top of Base",
+ ctx:"An F&B chain of 3 shops (2 bakeries, 1 pizza shop). Customers order through Facebook, Instagram and TikTok, one app each; cake orders are written in a notebook at each shop.",
+ chips:["3 shops","8-day rollout, 4 working sessions","5 output groups, 13 deliverables","Self-built Chrome extension"],
+ problem:"Orders were closed in chat but written down per shop, so there was no single place showing which order was due first or which had to be started the night before. The owner also could not measure how many customers the ads brought in.",
+ spot:[
+  "<b>What the shop needs is the pickup deadline,</b> not the order creation time. The board has to sort by delivery time and count down.",
+  "<b>Morning orders must be started the evening before,</b> so looking at delivery time alone warns too late. These turn red from noon the previous day.",
+  "<b>Kitchen and counter need different views:</b> the kitchen needs totals per item by time slot, the counter needs each order's details."
+ ],
+ did:[
+  "Turned the 8-day rollout plan into a web page the client can follow: goals, 5 output groups, acceptance criteria and the session schedule.",
+  "Put cake orders on Base Workflow with these steps: branch receives the details, kitchen bakes, delivery and payment.",
+  "Built a Chrome extension, a <b>due-time order board</b>: countdown and urgency colors, filters by shop and time slot, item totals for the kitchen, and opening or advancing an order from the board.",
+  "Also built an iPad web version on Google Apps Script that receives orders from Base Workflow."
+ ],
+ quote:null,
+ outs:["Rollout plan page","Chrome extension and iPad web version","Setup and user guides"],
+ result:"The extension is finished. The project is still being rolled out, so there are no usage figures yet.",
+ lesson:"When the built-in screen cannot answer the question users ask every day (which order comes first), I add a view on top of the existing data instead of making them enter it somewhere else.",
+ tech:["The extension reads orders from Base Workflow using the open login session; advancing a step asks for confirmation and stops if someone else already moved it.","The web version receives orders through a webhook and stores them in Google Sheets, one row per order code."]
+},
 { /* noithat */
  title:"Tasks assigned ad hoc with no overall board: one space per project, plus a 7-step overview board",
  ctx:"A residential interior design and site-supervision firm of about 15–20 people. They had used a paid management tool, dropped it and gone back to Zalo messages. They bought our solution because it costs less.",
@@ -580,7 +634,6 @@ const CASES_EN=[
  spot:[
   "<b>No shared screen.</b> With no overview board, each task was assigned on its own as it came up. The owner could not see which project was stuck until it was already late.",
   "<b>A deadline written next to a task reminds nobody.</b> In the old tool the deadline was just a note. In our software it is a real field and turns red when overdue.",
-  "Before the meeting I only had the sales notes and one screenshot of the old tool. From that I drew their project stages and found <b>6 places where the information contradicted itself</b> (for example they said 5–10 projects but the screenshot showed about 34).",
   "I guessed they quit the old tool because they had to record work in two places. In the meeting I asked directly and <b>guessed wrong</b>: they quit because the number of projects grew until things were hard to find, and the free plan expired."
  ],
  did:[
@@ -733,6 +786,13 @@ const KB_EN={cols:["Concept (layout, ideas)","3D design","Technical drawings","Q
 const $=s=>document.querySelector(s);
 const todo=t=>`<span class="todo">✎ ${t}</span>`;
 const LINKS={email:"quynhvt2309@gmail.com",linkedin:"https://www.linkedin.com/in/quynhvuciao",cv:"CV_VuThuyQuynh_SO.pdf",drive:"https://drive.google.com/drive/folders/1pOYiuXgDH9BMdtXX4zYOn4P_96k7_O9z?usp=drive_link",drivePlacement:"https://drive.google.com/drive/folders/1iOIR_lw7cLDLEIJj_zbgQyyTH_JStP9i?usp=drive_link",driveClass:"https://drive.google.com/drive/folders/1JhfLzVPYYhZiLVJKSXDx8fA9Z7OJHFt2?usp=drive_link",drivePayroll:"https://drive.google.com/drive/folders/1qPAGuq_F9NsZgsuypeIGNsRs7yKONgpv?usp=drive_link"};
+const BRIEF={
+ fnb:{vi:["Đơn bánh ghi sổ tay ở từng tiệm, không có chỗ nào xem được đơn nào sắp đến giờ.","Lập lộ trình triển khai, đưa đơn lên Base Workflow và tự làm tiện ích bảng đơn theo hạn cần bánh.","Tiện ích đã làm xong; dự án đang triển khai."],en:["Cake orders were written down per shop, with no place showing which was due next.","Planned the rollout, put orders on Base Workflow and built a due-time order board extension.","The extension is finished; the rollout is in progress."]},
+ noithat:{vi:["Việc giao lẻ tẻ, chưa có bảng tổng nên không ai nhìn một chỗ mà biết công trình nào đang kẹt ở bước nào.","Mỗi công trình một không gian riêng trên Base, thêm một bảng tổng 7 bước, mỗi công trình là một thẻ kéo qua các cột.","Khách đã đưa vào dùng."],en:["Work was handed out piecemeal with no overall board, so nobody could see which project was stuck at which step.","One workspace per project on Base, plus an overview board with 7 steps where each project is a card moved across columns.","The client has put it into use."]},
+ ketoan:{vi:["Phương án (mỗi công ty một dự án) đã chốt từ lúc bán hàng. Nhập được, nhưng mình thấy khó dùng lâu.","Làm theo phương án đã chốt, song song chuẩn bị phương án quản lý theo từng kế toán, việc lặp hằng tháng có checklist, cuối cùng manager kiểm file.","Khách chấp nhận phương án mới. Đưa lên 121 công ty của 14 nhóm kế toán, ghi rõ lý do 61 trường hợp chưa nhập."],en:["A plan (one project per company) was locked at the sales stage. It imports fine, but I doubted it would stay usable.","Followed the agreed plan while preparing an alternative: management by accountant, recurring monthly checklists, and a final manager check on the file.","The client accepted the new plan. 121 companies across 14 accounting teams loaded, with the reason for each of the 61 skipped records."]},
+ bds:{vi:["Một khoản ứng phải chia cho nhiều dự án, còn Base chưa tính được cách chia này.","Lấy dữ liệu ra bảng tính ngoài Base và dựng báo cáo phân bổ chi phí đúng cách công ty chia.","Đội kế toán và ban lãnh đạo dùng báo cáo, dữ liệu gốc vẫn nằm trên Base."],en:["One advance has to be split across many projects, and Base could not yet calculate that split.","Pulled the data into a spreadsheet outside Base and built a cost allocation report that follows how the company divides costs.","The accounting team and management use the report, while the source data stays on Base."]},
+ xnk:{vi:["Bán hàng và xử lý đơn nằm ở hai phần mềm tách rời, việc báo tay qua lại và nhập dữ liệu hai lần.","Viết bản phân tích giá trị cho phòng Filler, dựng quy trình theo từng phòng, tự viết công cụ chuyển 10 quy trình.","Bản thử gọn hơn gần một nửa số khối (27→14, 26→13), 10 quy trình chuyển sang hệ thống mới, có hướng dẫn nối bán hàng sang xử lý đơn."],en:["Sales and order handling lived in two separate tools, with hand-reported work and data entered twice.","Wrote a value analysis for the Filler department, built the workflows per department, and built a tool to migrate 10 workflows.","Trial versions with nearly half the blocks (27→14, 26→13), 10 workflows moved to the new system, plus a guide linking sales to order handling."]}
+};
 const CS=()=>LANG==="en"?CASES.map((c,i)=>({...c,...CASES_EN[i]})):CASES;
 const MT=k=>LANG==="en"?{...META[k],...META_EN[k]}:META[k];
 const IN=k=>LANG==="en"?INDUSTRIES_EN[k]:INDUSTRIES[k].name;
@@ -864,13 +924,14 @@ function renderTop(){
   return `<details class="cs" id="cs-${c.ind}" style="--c:${I.color}">
  <summary><div><div class="bd">${IN(c.ind)}</div><h3>${c.title}</h3>
  <div class="chips">${c.chips.map(x=>`<span>${x}</span>`).join("")}</div></div><span class="tg2">${T("Xem case","View case")}</span>
- <div class="pv"><b>${T("Điều mình nhận ra:","What I noticed:")}</b> ${pv}</div></summary>
+ <div class="bf">${[[T("Vấn đề","Problem"),0],[T("Việc mình làm","What I did"),1],[T("Kết quả","Result"),2]].map(([k,i])=>`<div><small>${k}</small><p>${BRIEF[c.ind][LANG==="en"?"en":"vi"][i]}</p></div>`).join("")}</div></summary>
  ${row(T("Phần mình làm","My part"),r?`<span class="role ${r[0]}">${r[1]}</span>`:todo(T("bạn xác nhận: trực tiếp / phối hợp / team làm","to confirm: led / collaborated / team did")))}
  ${row(T("Bối cảnh","Context"),`<p>${c.ctx}</p>`)}
  ${row(T("Vấn đề","Problem"),`<p>${c.problem}</p>`)}
  ${c.quote?row(T("Lời khách","Client quote"),`<p>${c.quote[0]}</p><p style="font-size:12px;color:var(--mut)">${c.quote[1]}</p>`):""}
  ${row(T("Điều mình nhận ra","What I noticed"),`<ul>${c.spot.map(x=>`<li>${x}</li>`).join("")}</ul>`)}
  ${row(T("Giải pháp","Solution"),`<ul>${c.did.map(x=>`<li>${x}</li>`).join("")}</ul>`)}
+ ${c.visual==="bakery"?row(T("Minh họa","Illustration"),`<img src="img/demo-bakery.png" alt="${T("Bảng đơn theo hạn cần bánh","Due-time order board")}" style="width:100%;height:auto;border-radius:14px;border:1px solid var(--line)"><p style="font-size:12px;color:var(--mut)">${T("Ảnh chụp tiện ích với dữ liệu mẫu, tên tiệm đã đổi.","The extension shown with sample data; shop names changed.")}</p>`):""}
  ${c.visual==="kanban"?row(T("Minh họa","Illustration"),kanban()):""}
  ${row(T("Bàn giao & kết quả","Deliverables & result"),`${c.outs?`<ul>${c.outs.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}${c.result?`<p>${c.result}</p>`:""}${c.outcome?`<p><b>${T("Kết quả:","Outcome:")}</b> ${T("Khách đã đưa vào dùng.","The client has put it into use.")}</p>`:""}`)}
  ${row(T("Bài học","Lessons"),c.lessons?`<ul>${c.lessons.map(x=>`<li>${x}</li>`).join("")}</ul>`:`<p>${c.lesson}</p>`)}
