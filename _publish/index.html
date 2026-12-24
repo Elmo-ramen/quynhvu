@@ -326,7 +326,7 @@ html,body{overflow-x:hidden}
 </section>
 
 <section class="sec" id="case">
-  <div class="sh"><div><div class="n">04 · Customer Implementation</div><h2>Customer Implementation</h2></div><p data-en="Where clients got stuck and what I did. Clients are anonymized; I implemented for 5 real industries (interior design, accounting & tax, real estate, export manufacturing, construction). Each case opens in a fixed frame: context, problem, solution, result, lessons.">Khách vướng ở đâu, mình làm gì. Khách hàng đã ẩn danh; mình triển khai cho khách ở 5 ngành thật (nội thất, kế toán – thuế, bất động sản, xuất nhập khẩu, xây dựng). Mỗi case mở ra theo khung: bối cảnh, vấn đề, giải pháp, kết quả, bài học.</p></div>
+  <div class="sh"><div><div class="n">04 · Customer Implementation</div><h2>Customer Implementation</h2></div><p data-en="Where clients got stuck and what I did. Clients are anonymized; I have worked with clients in 7 industries (steel fabrication, F&B, interior design, accounting & tax, real estate, export manufacturing, construction). Each case opens in a fixed frame: context, problem, solution, result, lessons.">Khách vướng ở đâu, mình làm gì. Khách hàng đã ẩn danh; mình làm với khách ở 7 ngành (gia công thép, F&B, nội thất, kế toán – thuế, bất động sản, xuất nhập khẩu, xây dựng). Mỗi case mở ra theo khung: bối cảnh, vấn đề, giải pháp, kết quả, bài học.</p></div>
   <div id="cases"></div>
   <h3 style="font:400 26px var(--serif);margin:34px 0 12px" data-en="Smaller projects">Các dự án nhỏ hơn</h3>
   <div class="lab" id="oth" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"></div>
@@ -410,34 +410,51 @@ const SK = [
  visual:"steel",
  quote:null,
  outs:["Quy trình quản lý sản xuất theo đơn hàng","Quy trình sản xuất theo mã sản phẩm, có nhảy công đoạn","Apps Script tự tách đơn thành phiếu theo mã"],
- result:"Đã chạy thử trọn luồng trên tài khoản demo: theo dõi được sản xuất ở hai cấp, theo đơn hàng và theo từng mã sản phẩm.",
+ result:"Đã dựng và chạy trọn luồng trên hệ thống của khách: theo dõi được sản xuất ở hai cấp, theo đơn hàng và theo từng mã sản phẩm.",
  lesson:"Khi trong một đơn có nhiều đường đi khác nhau, mình tách quy trình theo đúng thứ cần theo dõi thay vì nhồi tất cả vào một luồng.",
  tech:[],
  outcome:false
 },
 {
  ind:"fnb",
- title:"Đơn bánh ghi sổ tay ở từng tiệm: thêm bảng đơn theo hạn cần bánh ngay trên Base",
- ctx:"Một chuỗi F&B gồm 3 tiệm (2 tiệm bánh, 1 tiệm pizza). Khách nhắn đặt bánh qua Facebook, Instagram, TikTok, mỗi kênh một app; đơn bánh ghi sổ tay ở từng tiệm.",
- chips:["3 tiệm","Lộ trình 8 ngày, 4 buổi làm việc","5 nhóm đầu ra, 13 sản phẩm bàn giao","Tự làm tiện ích Chrome"],
- problem:"Đơn chốt qua tin nhắn nhưng ghi sổ tay ở từng tiệm, nên không có một chỗ nhìn được đơn nào cần giao trước, đơn nào phải làm từ tối hôm trước. Chủ cũng chưa đo được quảng cáo mang về bao nhiêu khách.",
+ title:"Đơn bánh chốt qua tin nhắn rồi ghi sổ tay ở từng tiệm: đưa đơn từ tin nhắn lên Base và thêm bảng đơn theo hạn cần bánh",
+ ctx:"Một chuỗi tiệm bánh và pizza, 3 cơ sở (2 tiệm bánh, 1 tiệm pizza), thực đơn 51 món. Khách nhắn đặt qua Facebook, Instagram, TikTok. Mình dẫn dự án: khảo sát, thiết kế luồng, cấu hình trên Base và tự làm tiện ích Chrome. Mình làm cùng Claude (trợ lý AI): Claude giúp dựng cấu hình và viết code, còn mình quyết định, kiểm tra từng bước và chốt với khách.",
+ chips:["3 cơ sở, 3 kênh nhắn tin","Mình dẫn dự án","Làm cùng Claude","Lộ trình 8 ngày, 4 buổi làm việc","Tự làm tiện ích Chrome"],
+ problem:"Khách nhắn tin qua ba kênh, nhân viên đọc rồi chép đơn vào sổ tay riêng của từng tiệm. Không có chỗ nào cho cả tiệm biết đơn nào sắp đến giờ làm. Bếp không biết đơn nào gấp, đơn đặt buổi tối thì sáng hôm sau phải làm, còn chủ muốn biết quảng cáo nào ra đơn nhưng không đếm được. Đúng vào mùa bánh cuối năm, khi có quảng cáo giảm giá và khách nhắn rất nhiều.",
  spot:[
+  "<b>Mình tưởng chỉ cần chuyển tin nhắn thành đơn là xong.</b> Xem hội thoại thật, đối chiếu cách nhân viên chốt đơn, rồi so từng đơn đã chuyển với tin nhắn gốc thì thấy lỗi nằm ở chi tiết nhỏ: tiền, giờ, ô bị bỏ trống, mã quảng cáo.",
   "<b>Thứ tiệm cần là hạn cần bánh,</b> không phải thứ tự tạo đơn. Bảng phải xếp theo giờ giao và đếm ngược.",
   "<b>Đơn buổi sáng phải làm từ tối trước,</b> nên chỉ nhìn giờ giao là báo trễ. Các đơn này được báo đỏ từ trưa hôm trước.",
   "<b>Bếp và quầy cần nhìn khác nhau:</b> bếp cần tổng số từng món theo khung giờ, quầy cần chi tiết từng đơn."
  ],
  did:[
   "Lập lộ trình triển khai 8 ngày thành một trang web để khách theo dõi: đích đến, 5 nhóm đầu ra, tiêu chí nghiệm thu và lịch từng buổi.",
-  "Đưa đơn bánh lên Base Workflow theo các bước: chi nhánh nhận thông tin, bếp làm bánh, giao bánh và thu tiền.",
-  "Tự làm tiện ích Chrome <b>bảng đơn theo hạn cần bánh</b>: đếm ngược và đổi màu theo độ gấp, lọc theo tiệm và khung giờ, gom số lượng từng món cho bếp, mở phiếu và chuyển bước ngay trên bảng.",
+  "Mỗi cơ sở một hộp thư riêng, khách nhắn vào đâu thì tin nằm đúng tiệm đó. Có một AI trả lời khách và ghi dần thông tin đơn ngay khi khách nói.",
+  "Cho <b>AI đọc cuộc trò chuyện và điền thông tin đơn</b>: ngày giờ lấy bánh, địa chỉ, giá, ship, hình thức nhận. Danh sách bánh mỗi món một dòng (tên, số lượng, giá, chữ ghi trên bánh, yêu cầu riêng), giá lấy từ thực đơn 51 món.",
+  "<b>Khách chuyển khoản xong thì đơn tự chuyển</b> sang quy trình của đúng tiệm: chi nhánh nhận thông tin, bếp làm bánh, giao bánh và thu tiền. Có ô “tiệm nhận đơn”, vì khách có thể đặt ở tiệm này nhưng nhận ở tiệm gần nhà hơn.",
+  "Tự làm tiện ích Chrome <b>bảng đơn theo hạn cần bánh</b>: đếm ngược và đổi màu theo độ gấp, lọc theo tiệm và khung giờ, gom số lượng từng món cho bếp, mở phiếu và chuyển bước ngay trên bảng. Thêm một tab thống kê theo quảng cáo, chỉ chủ và bộ phận marketing thấy.",
   "Làm thêm bản web cho iPad trên Google Apps Script, nhận đơn từ Base Workflow."
+ ],
+ fails:[
+  "<b>Đơn lệch tiền.</b> Khách đã chuyển khoản đủ nhưng đơn vẫn ghi “còn phải thu” cả giá bánh, vì ô “đã chuyển bao nhiêu” bị trống. Mình sửa công thức: đã thanh toán đủ thì tiền bánh còn thu bằng 0, tiền ship tính riêng, ship bằng 0 thì không hiện dòng ship.",
+  "<b>Doanh thu quảng cáo tính nhầm.</b> Ban đầu mình tính cả tiền ship. Mình đổi sang chỉ tính tiền bánh sau giảm giá.",
+  "<b>Giờ lệch 7 tiếng.</b> Khách hẹn 18:30 nhưng đơn ghi 01:30 sáng hôm sau, vì giờ do AI điền không kèm múi giờ nên bị hiểu là giờ quốc tế. Mình tìm ra nguyên nhân và sửa tay vài đơn, <b>nhưng chưa sửa tận gốc.</b>",
+  "<b>AI để trống nhiều ô.</b> Giao AI điền 7 ô một lúc thì nó bỏ trống hoặc trả linh tinh. Mình tách thành từng bước nhỏ, mỗi bước một ô, rồi dặn AI hiểu viết tắt của tiệm và bổ sung món còn thiếu trong thực đơn. Sau khi tách, đơn thử điền đầy đủ hơn hẳn.",
+  "<b>Mình tạm dừng một luồng AI mà đồng nghiệp đã cài, chưa hỏi trước.</b> Khi được hỏi mình nói rõ và bật lại theo ý họ.",
+  "<b>Thử một AI khác</b> để ghi đơn thì kết quả kém hơn trong lần thử, nên mình trả về AI cũ. Mình chỉ thử trên một đơn nên không kết luận chắc.",
+  "<b>Mã quảng cáo hiện thay vì tên.</b> Mình cho tiện ích tự hỏi hệ thống để lấy tên quảng cáo, thử trên dữ liệu thật thì ra đúng, nhưng <b>chưa kiểm chứng trong tiện ích đang chạy.</b>"
  ],
  visual:"bakery",
  quote:null,
- outs:["Trang lộ trình triển khai","Tiện ích Chrome và bản web cho iPad","Tài liệu hướng dẫn thiết lập và sử dụng"],
- result:"Tiện ích đã làm xong. Dự án đang trong giai đoạn triển khai, chưa có số liệu sau khi dùng.",
- lesson:"Khi màn hình có sẵn không trả lời được câu người dùng hỏi mỗi ngày (đơn nào phải làm trước), mình làm một lớp hiển thị riêng trên dữ liệu đang có, không bắt họ nhập thêm ở nơi khác.",
- tech:["Tiện ích đọc đơn từ Base Workflow bằng phiên đăng nhập đang mở; chuyển bước có hỏi xác nhận và dừng nếu người khác đã chuyển trước.","Bản web nhận đơn qua webhook, lưu trên Google Sheets, mỗi đơn một dòng theo mã đơn."],
+ outs:["Luồng đơn từ tin nhắn đến bảng cho bếp","Tiện ích Chrome (bản 0.8.0) và bản web cho iPad","Trang lộ trình triển khai","Tài liệu hướng dẫn thiết lập và sử dụng"],
+ result:"Luồng đơn đã chạy được từ tin nhắn đến bảng cho bếp, mình đã thử trên khoảng 10 đơn thật và đơn thử. Dự án vẫn đang triển khai. Mình chưa biết khách đã dùng hằng ngày chưa, tiết kiệm được bao nhiêu thời gian hay AI điền đúng bao nhiêu phần trăm, nên không ghi con số nào.",
+ lessons:[
+  "Với AI điền dữ liệu: giao ít việc một lúc thì đúng hơn, và phải kiểm tra bằng đơn thật chứ không chỉ đơn thử.",
+  "Lỗi thường nằm ở chi tiết nhỏ (múi giờ, ô trống, mã thay vì tên), nên phải so từng đơn với tin nhắn gốc.",
+  "Khi chạm vào thứ người khác đã cài, nói và hỏi trước.",
+  "Nói rõ cái gì đã kiểm chứng và cái gì chưa; không báo “xong” khi chưa thử."
+ ],
+ tech:["Hộp thư theo từng cơ sở; kết nối từ hội thoại sang quy trình Workflow, 3 dịch vụ × 3 quy trình, ánh xạ trường và bảng danh sách bánh.","Luồng Prospect kích hoạt khi ô “Đã CK” đổi sang “Đã thanh toán đủ”, rẽ theo “Tiệm nhận đơn” sang đúng quy trình; một bước AI điền bảng bánh chạy trước khi chuyển. AI điền ô bằng node trích xuất, mỗi ô một node; bảng bánh trả mảng JSON, lấy mã và giá từ dataset thực đơn.","Công thức trong quy trình tính giá cuối, còn phải thu, chênh ship.","Tiện ích (Manifest V3) đọc Workflow bằng phiên đăng nhập đang mở, chỉ đọc; chuyển bước có hỏi xác nhận và dừng nếu người khác đã chuyển trước. Service worker hỏi Prospect để đổi mã quảng cáo thành tên.","Bản web nhận đơn qua webhook, lưu trên Google Sheets, mỗi đơn một dòng theo mã đơn."],
  outcome:false
 },
 {
@@ -538,10 +555,11 @@ const SK = [
  ],
  did:[
   "Viết bản phân tích giá trị cho phòng Filler. Mỗi nhận định gắn nhãn <b>đã kiểm chứng / suy luận / chưa kiểm chứng</b>, không hứa con số tiết kiệm khi chưa có số liệu nền, và đề xuất chạy thử 2 quy trình trước khi chuyển hết.",
-  "Dựng thử quy trình duyệt mẫu và quy trình xử lý đơn nội bộ: <b>27 khối còn 14, 26 khối còn 13</b> cho cùng nội dung nghiệp vụ.",
+  "Dựng lại quy trình duyệt mẫu và quy trình xử lý đơn nội bộ: <b>27 khối còn 14, 26 khối còn 13</b> cho cùng nội dung nghiệp vụ. Khách đang dùng.",
   "Chọn bắt đầu bằng <b>quy trình gửi mẫu</b>, bắn tự động từ giữa giai đoạn đàm phán trong app bán hàng. Khách duyệt mẫu xong thì sang quy trình tiếp theo (làm hợp đồng, sản xuất đủ hàng), không dồn tất cả vào một quy trình.",
   "Làm bộ nối tự động giữa bán hàng và xử lý đơn. Dựng sẵn nhưng <b>chưa bật cho tới khi khách có khóa kết nối</b>, và không để khóa đi qua tin nhắn.",
   "Tự viết công cụ đọc quy trình cũ rồi dựng quy trình mới từ bản mô tả đó: <b>10 quy trình đi qua cách này</b>, thay vì làm tay từng cái.",
+  "Chuyển dữ liệu cũ sang hệ thống mới cùng Claude: <b>117 phiếu</b> vào đúng bước đang làm dở, kèm file, và khoảng <b>21.000 hồ sơ công ty</b>. Chuyển xong đối chiếu lại từng trường với bản gốc.",
   "Soạn chỉ dẫn cho AI đọc hợp đồng và phiếu báo giá: chỉ điền thông tin có trong tài liệu, không có thì để trống, không đoán.",
   "Làm quy trình cho phòng may mặc, họp nhiều lần với phòng này để chốt từng bước."
  ],
@@ -648,31 +666,48 @@ const CASES_EN=[
  ],
  quote:null,
  outs:["Production workflow by order","Production workflow by product code, with operation skipping","Apps Script that splits an order into one ticket per code"],
- result:"Tested end to end on a demo account: production can be tracked at two levels, by order and by product code.",
+ result:"Built and run end to end on the client's own system: production can be tracked at two levels, by order and by product code.",
  lesson:"When one order contains several different routes, I split the workflow around what actually needs tracking instead of forcing everything into one flow.",
  tech:[]
 },
 {
- title:"Cake orders written in a notebook at each shop: added a due-time order board on top of Base",
- ctx:"An F&B chain of 3 shops (2 bakeries, 1 pizza shop). Customers order through Facebook, Instagram and TikTok, one app each; cake orders are written in a notebook at each shop.",
- chips:["3 shops","8-day rollout, 4 working sessions","5 output groups, 13 deliverables","Self-built Chrome extension"],
- problem:"Orders were closed in chat but written down per shop, so there was no single place showing which order was due first or which had to be started the night before. The owner also could not measure how many customers the ads brought in.",
+ title:"Cake orders closed in chat, then copied into a notebook at each shop: moved orders from chat onto Base and added a due-time order board",
+ ctx:"A bakery and pizza chain with 3 shops (2 bakeries, 1 pizza shop) and a 51-item menu. Customers order through Facebook, Instagram and TikTok. I led the project: discovery, flow design, configuration on Base, and I built the Chrome extension myself. I worked with Claude (an AI assistant): Claude helped build the configuration and write code, while I made the decisions, checked every step and confirmed with the client.",
+ chips:["3 shops, 3 chat channels","I led the project","Built with Claude","8-day rollout, 4 working sessions","Self-built Chrome extension"],
+ problem:"Customers message through three channels, and staff read the chat and copy each order into the shop's own notebook. Nowhere could the whole shop see which order was due soon. The kitchen did not know which order was urgent, orders placed in the evening had to be baked the next morning, and the owner wanted to know which ads produced orders but could not count them. It was the year-end cake season, with a discount campaign and a lot of messages.",
  spot:[
+  "<b>I assumed turning chat messages into orders would be enough.</b> After reading real conversations, comparing how staff closed orders, and checking each converted order against the original message, I found the errors sat in small details: money, time, empty fields, ad codes.",
   "<b>What the shop needs is the pickup deadline,</b> not the order creation time. The board has to sort by delivery time and count down.",
   "<b>Morning orders must be started the evening before,</b> so looking at delivery time alone warns too late. These turn red from noon the previous day.",
   "<b>Kitchen and counter need different views:</b> the kitchen needs totals per item by time slot, the counter needs each order's details."
  ],
  did:[
   "Turned the 8-day rollout plan into a web page the client can follow: goals, 5 output groups, acceptance criteria and the session schedule.",
-  "Put cake orders on Base Workflow with these steps: branch receives the details, kitchen bakes, delivery and payment.",
-  "Built a Chrome extension, a <b>due-time order board</b>: countdown and urgency colors, filters by shop and time slot, item totals for the kitchen, and opening or advancing an order from the board.",
+  "One inbox per shop, so a customer's message lands in the right shop. An AI replies to customers and records order details as they speak.",
+  "Had <b>the AI read the conversation and fill in the order</b>: pickup date and time, address, price, shipping, how it is received. The cake list has one line per item (name, quantity, price, cake text, special requests), with prices taken from the 51-item menu.",
+  "<b>Once the customer has paid, the order moves on its own</b> into the right shop's workflow: branch receives details, kitchen bakes, delivery and payment. There is a “receiving shop” field, because a customer may order at one shop but collect at one nearer home.",
+  "Built a Chrome extension, a <b>due-time order board</b>: countdown and urgency colors, filters by shop and time slot, item totals for the kitchen, and opening or advancing an order from the board. Added an ad-statistics tab visible only to the owner and marketing.",
   "Also built an iPad web version on Google Apps Script that receives orders from Base Workflow."
  ],
+ fails:[
+  "<b>Orders showed the wrong amount due.</b> A customer had paid in full but the order still said the whole cake price was due, because the “amount transferred” field was empty. I fixed the formula: once paid in full, the cake amount due is 0, shipping is counted separately, and a zero shipping fee shows no shipping line.",
+  "<b>Ad revenue was miscounted.</b> At first I included shipping. I changed it to count only the cake price after discount.",
+  "<b>Times were off by 7 hours.</b> A customer asked for 18:30 but the order said 01:30 the next morning, because the time filled in by the AI carried no time zone and was read as international time. I found the cause and corrected a few orders by hand, <b>but I have not fixed it at the root.</b>",
+  "<b>The AI left many fields empty.</b> Asking it to fill 7 fields at once made it skip some or return junk. I split it into small steps, one field each, told it to understand the shop's abbreviations, and added missing items to the menu. After the split, test orders came out much more complete.",
+  "<b>I paused an AI flow a colleague had set up without asking first.</b> When asked, I said so and turned it back on the way they wanted.",
+  "<b>I tried a different AI</b> for recording orders and it did worse in that test, so I went back to the old one. I tried it on one order only, so I do not draw a firm conclusion.",
+  "<b>Ad codes showed instead of names.</b> I made the extension look up the ad names itself. It worked on real data, but <b>I have not verified it in the running extension.</b>"
+ ],
  quote:null,
- outs:["Rollout plan page","Chrome extension and iPad web version","Setup and user guides"],
- result:"The extension is finished. The project is still being rolled out, so there are no usage figures yet.",
- lesson:"When the built-in screen cannot answer the question users ask every day (which order comes first), I add a view on top of the existing data instead of making them enter it somewhere else.",
- tech:["The extension reads orders from Base Workflow using the open login session; advancing a step asks for confirmation and stops if someone else already moved it.","The web version receives orders through a webhook and stores them in Google Sheets, one row per order code."]
+ outs:["Order flow from chat message to the kitchen board","Chrome extension (v0.8.0) and iPad web version","Rollout plan page","Setup and user guides"],
+ result:"The order flow runs from chat message to the kitchen board, and I have tested it on about 10 real and test orders. The project is still being rolled out. I do not yet know whether the client uses it daily, how much time it saves, or how often the AI fills fields correctly, so I give no figures.",
+ lessons:[
+  "With AI filling in data: give it less to do at once, and check with real orders, not only test orders.",
+  "Errors hide in small details (time zones, empty fields, codes instead of names), so compare each order with the original message.",
+  "When touching something someone else set up, say so and ask first.",
+  "Say clearly what has been verified and what has not; never report “done” before testing."
+ ],
+ tech:["One inbox per shop; connections from conversation to Workflow, 3 services × 3 workflows, with field mapping and the cake list table.","The Prospect flow triggers when the “Paid” field changes to “Paid in full”, branches on “receiving shop” into the right workflow; an AI step fills the cake table before the order moves. The AI fills fields with extraction nodes, one per field; the cake table returns a JSON array, taking item code and price from the menu dataset.","Formulas in the workflow compute final price, amount due and shipping difference.","The extension (Manifest V3) reads Workflow using the open login session, read-only; advancing a step asks for confirmation and stops if someone else already moved it. A service worker asks Prospect to turn ad codes into names.","The web version receives orders through a webhook and stores them in Google Sheets, one row per order code."]
 },
 { /* noithat */
  title:"Tasks assigned ad hoc with no overall board: one space per project, plus a 7-step overview board",
@@ -765,10 +800,11 @@ const CASES_EN=[
  ],
  did:[
   "Wrote a value analysis for the Filler department. Every claim is labelled <b>verified / inferred / not verified</b>, with no promised savings before baseline data, and a proposal to pilot 2 workflows before moving everything.",
-  "Built trial versions of the sample-approval and internal order workflows: <b>27 blocks down to 14, 26 down to 13</b> for the same business content.",
+  "Rebuilt the sample-approval and internal order workflows: <b>27 blocks down to 14, 26 down to 13</b> for the same business content. The client is using them.",
   "Chose to start with the <b>sample-sending workflow</b>, triggered automatically from mid-negotiation in the sales app. When the customer approves the sample it moves to the next workflow (contract, full production) rather than packing everything into one.",
   "Built an automatic bridge between sales and order handling. Prepared it but <b>left it off until the client has an access key</b>, and never let the key pass through chat.",
   "Wrote a tool that reads the old workflow and builds the new one from that description: <b>10 workflows went through this</b> instead of being built by hand.",
+  "Migrated the old data with Claude: <b>117 tickets</b> placed at the exact step they were in, files included, and about <b>21,000 company records</b>. Every field was then checked against the original.",
   "Wrote instructions for an AI that reads contracts and quotes: fill only what is in the document, leave blank if absent, never guess.",
   "Built the workflows for the apparel department, meeting them many times to settle each step."
  ],
@@ -835,12 +871,12 @@ const $=s=>document.querySelector(s);
 const todo=t=>`<span class="todo">✎ ${t}</span>`;
 const LINKS={email:"quynhvt2309@gmail.com",linkedin:"https://www.linkedin.com/in/quynhvuciao",cv:"CV_VuThuyQuynh_SO.pdf",drive:"https://drive.google.com/drive/folders/1pOYiuXgDH9BMdtXX4zYOn4P_96k7_O9z?usp=drive_link",drivePlacement:"https://drive.google.com/drive/folders/1iOIR_lw7cLDLEIJj_zbgQyyTH_JStP9i?usp=drive_link",driveClass:"https://drive.google.com/drive/folders/1JhfLzVPYYhZiLVJKSXDx8fA9Z7OJHFt2?usp=drive_link",drivePayroll:"https://drive.google.com/drive/folders/1qPAGuq_F9NsZgsuypeIGNsRs7yKONgpv?usp=drive_link"};
 const BRIEF={
- thep:{vi:["Một đơn có nhiều dòng sản phẩm, độ ưu tiên và công đoạn khác nhau.","Tách hai quy trình: theo đơn hàng và theo mã sản phẩm, kèm Apps Script.","Đã chạy thử trên tài khoản demo, theo dõi được cả đơn và từng mã."],en:["One order holds many product lines with different priorities and operations.","Split into two workflows, by order and by product code, plus Apps Script.","Tested on a demo account, tracking both the order and each code."]},
- fnb:{vi:["Đơn bánh ghi sổ tay ở từng tiệm, không có chỗ nào xem được đơn nào sắp đến giờ.","Lập lộ trình triển khai, đưa đơn lên Base Workflow và tự làm tiện ích bảng đơn theo hạn cần bánh.","Tiện ích đã làm xong; dự án đang triển khai."],en:["Cake orders were written down per shop, with no place showing which was due next.","Planned the rollout, put orders on Base Workflow and built a due-time order board extension.","The extension is finished; the rollout is in progress."]},
+ thep:{vi:["Một đơn có nhiều dòng sản phẩm, độ ưu tiên và công đoạn khác nhau.","Tách hai quy trình: theo đơn hàng và theo mã sản phẩm, kèm Apps Script.","Đã chạy trên hệ thống của khách, theo dõi được cả đơn và từng mã."],en:["One order holds many product lines with different priorities and operations.","Split into two workflows, by order and by product code, plus Apps Script.","Built and run on the client's own system, tracking both the order and each code."]},
+ fnb:{vi:["Đơn bánh chốt qua tin nhắn rồi chép vào sổ tay từng tiệm, không có chỗ nào cho cả tiệm biết đơn nào sắp đến giờ.","Dẫn dự án cùng Claude: AI điền đơn từ tin nhắn, đơn tự chuyển sang đúng tiệm, tự làm tiện ích bảng đơn theo hạn cần bánh. Kể cả chỗ làm sai.","Luồng đơn chạy được, thử trên khoảng 10 đơn. Đang triển khai, chưa có số liệu."],en:["Cake orders were closed in chat, then copied into each shop's notebook, with no place showing the whole shop which was due next.","Led the project with Claude: AI fills orders from chat, orders move to the right shop, and I built a due-time board extension. Mistakes included.","The flow runs, tested on about 10 orders. Rollout in progress, no figures yet."]},
  noithat:{vi:["Việc giao lẻ tẻ, chưa có bảng tổng nên không ai nhìn một chỗ mà biết công trình nào đang kẹt ở bước nào.","Mỗi công trình một không gian riêng trên Base, thêm một bảng tổng 7 bước, mỗi công trình là một thẻ kéo qua các cột.","Khách đã đưa vào dùng."],en:["Work was handed out piecemeal with no overall board, so nobody could see which project was stuck at which step.","One workspace per project on Base, plus an overview board with 7 steps where each project is a card moved across columns.","The client has put it into use."]},
  ketoan:{vi:["Phương án (mỗi công ty một dự án) đã chốt từ lúc bán hàng. Nhập được, nhưng mình thấy khó dùng lâu.","Làm theo phương án đã chốt, song song chuẩn bị phương án quản lý theo từng kế toán, việc lặp hằng tháng có checklist, cuối cùng manager kiểm file.","Khách chấp nhận phương án mới. Đưa lên 121 công ty của 14 nhóm kế toán, ghi rõ lý do 61 trường hợp chưa nhập."],en:["A plan (one project per company) was locked at the sales stage. It imports fine, but I doubted it would stay usable.","Followed the agreed plan while preparing an alternative: management by accountant, recurring monthly checklists, and a final manager check on the file.","The client accepted the new plan. 121 companies across 14 accounting teams loaded, with the reason for each of the 61 skipped records."]},
  bds:{vi:["Một khoản ứng phải chia cho nhiều dự án, còn Base chưa tính được cách chia này.","Lấy dữ liệu ra bảng tính ngoài Base và dựng báo cáo phân bổ chi phí đúng cách công ty chia.","Đội kế toán và ban lãnh đạo dùng báo cáo, dữ liệu gốc vẫn nằm trên Base."],en:["One advance has to be split across many projects, and Base could not yet calculate that split.","Pulled the data into a spreadsheet outside Base and built a cost allocation report that follows how the company divides costs.","The accounting team and management use the report, while the source data stays on Base."]},
- xnk:{vi:["Bán hàng và xử lý đơn nằm ở hai phần mềm tách rời, việc báo tay qua lại và nhập dữ liệu hai lần.","Viết bản phân tích giá trị cho phòng Filler, dựng quy trình theo từng phòng, tự viết công cụ chuyển 10 quy trình.","Bản thử gọn hơn gần một nửa số khối (27→14, 26→13), 10 quy trình chuyển sang hệ thống mới, có hướng dẫn nối bán hàng sang xử lý đơn."],en:["Sales and order handling lived in two separate tools, with hand-reported work and data entered twice.","Wrote a value analysis for the Filler department, built the workflows per department, and built a tool to migrate 10 workflows.","Trial versions with nearly half the blocks (27→14, 26→13), 10 workflows moved to the new system, plus a guide linking sales to order handling."]}
+ xnk:{vi:["Bán hàng và xử lý đơn nằm ở hai phần mềm tách rời, việc báo tay qua lại và nhập dữ liệu hai lần.","Viết bản phân tích giá trị cho phòng Filler, dựng quy trình theo từng phòng, tự viết công cụ chuyển 10 quy trình.","Quy trình khách đang dùng gọn hơn gần một nửa số khối (27→14, 26→13), 10 quy trình chuyển sang hệ thống mới, có hướng dẫn nối bán hàng sang xử lý đơn."],en:["Sales and order handling lived in two separate tools, with hand-reported work and data entered twice.","Wrote a value analysis for the Filler department, built the workflows per department, and built a tool to migrate 10 workflows.","The workflows the client now uses have nearly half the blocks (27→14, 26→13), 10 workflows moved to the new system, plus a guide linking sales to order handling."]}
 };
 function steelFlow(){
  const box=(x,strong)=>`<span style="display:inline-block;border:1px solid var(--line);border-radius:10px;padding:5px 10px;font-size:13px;font-weight:600;background:${strong?"var(--sage2)":"#fff"}">${x}</span>`;
@@ -939,7 +975,7 @@ function renderTop(){
   <p><a class="lnk" href="#cs-xnk">${T("Đọc case đầy đủ →","Read the full case →")}</a></p>
 </article>
 <article class="bc dk w" id="demo">
-  <span class="tg">${T("Sản phẩm tự dựng · dữ liệu giả","Self-built product · fake data")}</span>
+  <span class="tg">${T("Dựng cùng Claude · dữ liệu giả","Built with Claude · fake data")}</span>
   <div class="k">04 · Builder's Mindset</div>
   <div class="vgrid">
     <div><video controls preload="metadata" playsinline poster="demo-video/poster.jpg"><source src="demo-video/demo-theo-doi-chuyen-tau.mp4" type="video/mp4">${T("Trình duyệt không phát được video.","Your browser cannot play this video.")} <a href="demo-video/demo-theo-doi-chuyen-tau.mp4" style="color:#b8f0cf">${T("Tải video","Download video")}</a>.</video></div>
@@ -986,6 +1022,7 @@ function renderTop(){
  ${c.quote?row(T("Lời khách","Client quote"),`<p>${c.quote[0]}</p><p style="font-size:12px;color:var(--mut)">${c.quote[1]}</p>`):""}
  ${row(T("Điều mình nhận ra","What I noticed"),`<ul>${c.spot.map(x=>`<li>${x}</li>`).join("")}</ul>`)}
  ${row(T("Giải pháp","Solution"),`<ul>${c.did.map(x=>`<li>${x}</li>`).join("")}</ul>`)}
+ ${c.fails?row(T("Chỗ mình làm sai hoặc chưa chắc","Where I got it wrong or am unsure"),`<ul>${c.fails.map(x=>`<li>${x}</li>`).join("")}</ul>`):""}
  ${c.visual==="steel"?row(T("Minh họa","Illustration"),steelFlow()):""}
  ${c.visual==="bakery"?row(T("Minh họa","Illustration"),`<img src="img/demo-bakery.png" alt="${T("Bảng đơn theo hạn cần bánh","Due-time order board")}" style="width:100%;height:auto;border-radius:14px;border:1px solid var(--line)"><p style="font-size:12px;color:var(--mut)">${T("Ảnh chụp tiện ích với dữ liệu mẫu, tên tiệm đã đổi.","The extension shown with sample data; shop names changed.")}</p>`):""}
  ${c.visual==="kanban"?row(T("Minh họa","Illustration"),kanban()):""}
