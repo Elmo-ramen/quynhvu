@@ -1,367 +1,161 @@
 <!DOCTYPE html>
-<html lang="vi">
-<head>
-<meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vũ Thúy Quỳnh · Portfolio · Strategy, Operations & Builder</title>
-<meta name="description" content="Portfolio của Vũ Thúy Quỳnh: cải tiến vận hành, tự động hóa quy trình, triển khai khách hàng và công cụ tự xây.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap&subset=vietnamese" rel="stylesheet">
+<title>Vu Thuy Quynh · Portfolio</title>
+<meta name="description" content="Operations, process improvement and AI-assisted automation. Selected projects by Vu Thuy Quynh.">
+<meta name="claude:search" content="Bilingual English and Vietnamese portfolio for operations, process improvement and AI-assisted automation work. Bold colour bands show each project as a diagram; a filterable project grid opens full case studies.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap">
 <style>
-:root{
-  --ink:#1c2419;--deep:#26301f;--deep2:#46702f;--sage:#26301f;--sage2:#e2eacd;--cream:#eceee2;--paper:#fafbf4;
-  --mint:#c9e59a;--acc:#46702f;--line:#d3dabf;--mut:#657260;--soft:#394633;--red:#c0504d;--org:#b9702a;
-  --serif:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --sans:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --r:22px;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--cream);color:var(--ink);font:15px/1.6 var(--sans)}
-a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px 80px}
-h1,h2,h3{font-weight:500}
-/* nav */
-.nav{position:sticky;top:0;z-index:30;padding:12px 20px;display:flex;justify-content:space-between;gap:10px;pointer-events:none;max-width:1180px;margin:0 auto}
-.nav>*{pointer-events:auto}
-.pill{background:#f3f2e4f2;backdrop-filter:blur(8px);border-radius:999px;box-shadow:0 1px 0 #0001,0 6px 20px #10170f14;display:flex;align-items:center}
-.brand{padding:9px 18px;font-weight:700;font-size:14px;gap:8px}
-.brand i{font:italic 700 20px var(--serif);color:var(--deep)}
-.links{overflow:hidden}
-.links a{padding:9px 16px;font-size:13.5px;text-decoration:none;white-space:nowrap}
-.links a+a{border-left:1px solid var(--line)}
-.links a:hover{background:var(--sage2)}
-.cta{background:var(--deep);color:#fff;padding:9px 20px;font-size:13.5px;font-weight:600;text-decoration:none;border-radius:999px;white-space:nowrap}
-.nav .right{display:flex;gap:8px}
-@media(max-width:820px){.nav{flex-wrap:wrap}.nav .right{flex:1;justify-content:flex-end;flex-wrap:wrap}.links{order:3;width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.hero{padding-top:150px}.hero svg.orb{opacity:.5}}
-/* placement card + lab visuals */
-.pt{display:grid;grid-template-columns:1fr 1fr;gap:26px}
-@media(max-width:860px){.pt{grid-template-columns:1fr}}
-.pst{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 4px}
-.pst b{display:block;font:400 40px/1 var(--serif);color:var(--deep)}
-.pst span{font-size:12.5px;color:var(--soft)}
-.bar{display:flex;height:34px;border-radius:10px;overflow:hidden;font-size:12.5px;font-weight:700;margin-top:6px}
-.bar div{display:flex;align-items:center;justify-content:center}
-.bar .u{background:var(--deep);color:#fff;width:32.7%}
-.bar .f{background:#b5bba4;color:#33402f;flex:1}
-.barl{display:flex;justify-content:space-between;font-size:12px;color:var(--soft);margin-top:6px}
-.ab2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
-.ab2>div{border-radius:14px;padding:14px 16px;font-size:13.5px}
-.ab2 small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
-.ab2 h4{font:400 22px/1.2 var(--serif);margin:4px 0}
-.ab2 .bf{background:#f3f2e4;color:#2c3a2d}.ab2 .af{background:var(--deep);color:#e8f4ec}.ab2 .af small{color:var(--mint)}
-.lang{border:0;background:#f3f2e4f2;border-radius:999px;box-shadow:0 1px 0 #0001,0 6px 20px #10170f14;display:flex;padding:4px;cursor:pointer;font:700 12.5px var(--sans)}
-.lang span{padding:5px 11px;border-radius:999px;color:var(--soft)}.lang span.on{background:var(--deep);color:#fff}
-.nav .right{align-items:center}
-.lv{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
-.lv .fg{grid-column:1/-1}
-@media(max-width:760px){.lv{grid-template-columns:1fr}}
-.lv .vc{border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:8px;background:var(--paper);border:1px solid var(--line)}
-.lv .vc.fg{background:var(--deep);color:#e8f4ec;border-color:var(--deep)}
-.lv .vc .k{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--acc)}
-.lv .vc.fg .k{color:var(--mint)}
-.lv .vc h3{font:400 24px/1.2 var(--serif)}
-.lv .vc p{font-size:14px;color:var(--soft)}
-.lv .vc.fg p{color:#cfe5d7}
-.lv svg{width:100%;height:auto;display:block;border-radius:12px}
-.lsm{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px 18px;margin-top:6px}
-.lsm div{border-top:1px solid var(--line);padding:10px 0;font-size:13.5px;color:var(--soft)}
-.lsm b{display:block;color:var(--ink);font-size:14px}
-.gm{display:grid;grid-template-columns:1.1fr 1fr;gap:26px;background:var(--sage2);border-radius:var(--r);padding:30px}
-@media(max-width:860px){.gm{grid-template-columns:1fr}}
-.gm h3{font:400 30px/1.15 var(--serif);margin:6px 0 8px}
-.gm .k{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--acc)}
-.loop{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:center}
-.loop div{background:#fff;border-radius:14px;padding:16px;font:400 20px var(--serif);text-align:center}
-.loop div small{display:block;font:12px var(--sans);color:var(--soft);margin-top:4px}
-/* hero */
-.hero{position:relative;overflow:hidden;margin-top:-62px;background:var(--sage);border-radius:0 0 36px 36px;min-height:470px;padding:112px 20px 70px}
-.hero .lines{position:absolute;inset:0;background:
-  repeating-linear-gradient(90deg,transparent 0 22px,#ffffff80 22px 23px) 8% 0/22% 70% no-repeat,
-  repeating-linear-gradient(90deg,transparent 0 22px,#ffffff80 22px 23px) 72% 0/22% 70% no-repeat}
-.hero .in{position:relative;max-width:1180px;margin:0 auto}
-.hero svg.orb{position:absolute;right:6%;top:50px;width:min(38vw,330px);height:auto}
-.eb{font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--deep)}
-.name{font:400 clamp(46px,7.4vw,102px)/.94 var(--serif);letter-spacing:-.03em;margin:12px 0 0;position:relative}
-.name span{display:block}
-.name span+span{margin-left:clamp(24px,8vw,130px)}
-.tag{font:400 clamp(22px,2.8vw,34px)/1.2 var(--serif);max-width:22ch;margin-top:20px;position:relative}
-.tag em{color:var(--deep2)}
-.hsub{max-width:56ch;color:var(--soft);margin-top:14px;position:relative}
-.hchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;position:relative}
-.hchips span{background:#f3f2e4;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600}
-.hbtn{display:flex;gap:10px;margin-top:24px;position:relative;flex-wrap:wrap}
-.btn{display:inline-block;background:var(--deep);color:#fff;border-radius:999px;padding:12px 24px;font-weight:600;text-decoration:none;font-size:14.5px}
-.btn.o{background:transparent;color:var(--deep);box-shadow:inset 0 0 0 1.5px var(--deep)}
-/* kpi bento */
-.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:-34px;position:relative;z-index:2}
-@media(max-width:900px){.kp{grid-template-columns:1fr 1fr;margin-top:18px}}
-.kp>div{background:var(--deep);color:#e8f4ec;border-radius:var(--r);padding:22px 22px 20px}
-.kp>div:nth-child(2){background:var(--deep2)}
-.kp b{display:block;font:400 clamp(44px,5vw,64px)/1 var(--serif);color:var(--mint);letter-spacing:-.02em}
-.kp span{display:block;font-size:13.5px;margin-top:8px;color:#cfe5d7}
-.kp small{display:block;font-size:11.5px;color:#9cc2ab;margin-top:6px}
-/* sections */
-.sec{margin-top:96px}
-.sh{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
-.sh .n{font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--acc)}
-.sh h2{font:400 clamp(34px,4.6vw,58px)/1.04 var(--serif);letter-spacing:-.02em;margin-top:8px;max-width:18ch}
-.sh p{max-width:46ch;color:var(--soft)}
-/* featured bento */
-.bn{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
-.bc{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;gap:10px;grid-column:span 3}
-.bc.w{grid-column:span 6}
-.bc.dk{background:var(--deep);color:#e8f4ec;border-color:var(--deep)}
-.bc.sg{background:var(--sage2)}
-@media(max-width:860px){.bc,.bc.w{grid-column:span 6}}
-.bc .k{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--acc)}
-.bc.dk .k{color:var(--mint)}
-.bc .big{font:400 clamp(56px,7vw,92px)/.95 var(--serif);letter-spacing:-.03em;color:var(--deep)}
-.bc.dk .big{color:var(--mint)}
-.bc h3{font:400 28px/1.15 var(--serif);letter-spacing:-.01em}
-.bc p,.bc li{color:var(--soft);font-size:14.5px}
-.bc.dk p,.bc.dk li{color:#cfe5d7}
-.bc ul{padding-left:18px}
-.bc .tg{display:inline-block;align-self:flex-start;background:var(--acc);color:#fff;border-radius:999px;padding:3px 12px;font-size:12px;font-weight:700}
-.bc.dk .tg{background:var(--mint);color:var(--deep)}
-.ba{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:4px 0}
-.ba div{border-radius:14px;padding:10px 16px;font:400 30px/1 var(--serif)}
-.ba .b{background:#e4e6d6;color:#6b7766;text-decoration:line-through}
-.ba .a{background:var(--deep);color:var(--mint)}
-.ba small{display:block;font:11px var(--sans);letter-spacing:.1em;text-transform:uppercase;opacity:.75;margin-bottom:4px;text-decoration:none}
-.ba i{font-style:normal;color:var(--acc);font-size:22px}
-.bc video{width:100%;border-radius:14px;background:#000;display:block}
-.vgrid{display:grid;grid-template-columns:1.6fr 1fr;gap:26px;align-items:start}
-@media(max-width:860px){.vgrid{grid-template-columns:1fr}}
-.stp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
-.stp div{border-radius:12px;background:#ffffff14;padding:10px 6px;text-align:center;font-size:11.5px;color:#cfe5d7}
-.stp b{display:block;font:400 22px var(--serif);color:var(--mint)}
-@media(max-width:560px){.stp{grid-template-columns:repeat(3,1fr)}}
-details.more{border-top:1px solid #0000001a;margin-top:6px;padding-top:6px}
-.dk details.more{border-color:#ffffff30}
-details.more summary{cursor:pointer;font-weight:700;font-size:13.5px;padding:8px 0;color:var(--deep);list-style:none}
-.dk details.more summary{color:var(--mint)}
-details.more summary:after{content:" +"}
-details.more[open] summary:after{content:" −"}
-.sixr{display:grid;gap:10px;margin-top:6px}
-.sixr>div{display:grid;grid-template-columns:120px 1fr;gap:12px;font-size:14px}
-.sixr h5{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);padding-top:3px}
-.dk .sixr h5{color:var(--mint)}
-@media(max-width:560px){.sixr>div{grid-template-columns:1fr;gap:2px}}
-.todo{display:inline-block;border:1px dashed var(--org);color:var(--org);border-radius:8px;padding:2px 10px;font-size:12.5px;margin-top:4px;background:#fff8}
-/* lab */
-.lab{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-@media(max-width:1000px){.lab{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.lab{grid-template-columns:1fr}}
-.lc{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:8px}
-.lc:nth-child(3n+1){background:var(--sage2)}
-.lc h3{font:400 21px/1.2 var(--serif)}
-.lc p{font-size:13.5px;color:var(--soft)}
-.fl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:auto;padding-top:8px;font-size:11.5px;font-weight:600}
-.fl span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
-.fl i{font-style:normal;color:var(--acc)}
-/* cases */
-.cs{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);margin-bottom:14px;overflow:hidden}
-.cs>summary{list-style:none;cursor:pointer;padding:24px 28px;display:grid;grid-template-columns:1fr auto;gap:10px 24px;align-items:start}
-.cs>summary::-webkit-details-marker{display:none}
-.cs .bd{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--c)}
-.cs h3{font:400 26px/1.2 var(--serif);max-width:34ch;margin-top:6px}
-.cs .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;grid-column:1}
-.cs .chips span{background:var(--sage2);border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:600}
-.cs .tg2{align-self:center;background:var(--deep);color:#fff;border-radius:999px;padding:8px 18px;font-size:13px;font-weight:600;white-space:nowrap}
-.cs[open] .tg2{background:var(--sage2);color:var(--deep)}
-.cs .pv{grid-column:1/-1;color:var(--soft);font-size:14px;border-top:1px solid var(--line);padding-top:12px}
-.cs[open] .pv{display:none}
-@media(max-width:700px){.cs>summary{grid-template-columns:1fr}.cs .tg2{justify-self:start}}
-.rw{display:grid;grid-template-columns:200px 1fr;border-top:1px solid var(--line)}
-@media(max-width:760px){.rw{grid-template-columns:1fr}}
-.rw>h4{padding:16px 10px 16px 28px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
-.rw>div{padding:14px 28px 14px 10px}
-@media(max-width:760px){.rw>h4{padding-bottom:0}.rw>div{padding-left:28px}}
-.rw p,.rw li{font-size:14px;color:var(--soft)}
-.rw ul{padding-left:18px}.rw li{margin:5px 0}.rw b{color:var(--ink)}
-.role{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;border:1px solid var(--line);color:var(--soft)}
-.role.r1{background:var(--acc);border-color:var(--acc);color:#fff}
-.role.r2{border-color:var(--acc);color:var(--acc)}
-details.tech{border-top:1px solid var(--line);padding:0 28px}
-details.tech summary{cursor:pointer;padding:12px 0;font-size:12.5px;color:var(--mut);font-weight:600}
-details.tech ul{padding:0 0 14px 18px;font-size:13px;color:var(--mut)}
-.kb{display:grid;grid-template-columns:repeat(7,minmax(118px,1fr));gap:8px;overflow-x:auto}
-.kc{background:var(--sage2);border-radius:10px;padding:8px;min-height:96px}
-.kc h5{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
-.kd{background:#fff;border-left:3px solid var(--acc);border-radius:8px;padding:6px 8px;margin-bottom:6px;font-size:12px}
-.kd b{display:block}.kd span{color:var(--mut);font-size:11px}
-.kd.late{border-left-color:var(--red);background:#fdf1f0}.kd.late span{color:var(--red);font-weight:700}
-/* archive */
-.fb{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.fbtn{cursor:pointer;border:1.5px solid var(--deep);background:transparent;color:var(--deep);padding:8px 18px;border-radius:999px;font:600 13.5px var(--sans)}
-.fbtn.on{background:var(--deep);color:#fff}
-.fbtn span{opacity:.6;margin-left:6px}
-.ar{display:grid;grid-template-columns:150px 1.3fr 1.2fr 110px;gap:14px;align-items:start;padding:16px 4px;border-top:1px solid var(--line)}
-.ar:last-child{border-bottom:1px solid var(--line)}
-.ar .cat{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
-.ar h4{font:400 20px/1.2 var(--serif)}
-.ar p{font-size:13.5px;color:var(--mut);margin-top:3px}
-.ar .rr{text-align:right}
-@media(max-width:760px){.ar{grid-template-columns:1fr;gap:4px}.ar .rr{text-align:left}}
-.lnk{color:var(--acc);font-weight:700;text-decoration:none}
-/* about */
-.ab{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
-.ab>div{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:24px;grid-column:span 2}
-.ab>div.w2{grid-column:span 3}
-.ab>div.w4{grid-column:span 4}
-.ab>div.dk{background:var(--deep);color:#e8f4ec;border-color:var(--deep)}
-@media(max-width:860px){.ab>div,.ab>div.w2,.ab>div.w4{grid-column:span 6}}
-.ab h3{font:400 24px/1.15 var(--serif);margin-bottom:8px}
-.ab h5{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin-bottom:8px;font-weight:700}
-.dk h5{color:var(--mint)}
-.ab p,.ab li{font-size:14px;color:var(--soft)}
-.dk p,.dk li{color:#cfe5d7}
-.ab ul{padding-left:18px}.ab li{margin:4px 0}
-.tl li{list-style:none;padding:0 0 10px 14px;border-left:2px solid var(--line);margin-left:4px}
-.tl{padding:0!important}
-.tl b{color:var(--ink)}
-.how{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:6px}
-@media(max-width:700px){.how{grid-template-columns:1fr 1fr}}
-.how div{background:#ffffff14;border-radius:12px;padding:10px 12px;font-size:13px}
-.how b{display:block;font:400 18px var(--serif);color:var(--mint)}
-.ct{margin-top:96px;background:var(--deep);color:#e8f4ec;border-radius:36px;padding:56px 40px;text-align:left}
-.ct h2{font:400 clamp(38px,6vw,84px)/1 var(--serif);letter-spacing:-.03em;max-width:14ch}
-.ct p{color:#cfe5d7;margin-top:14px;max-width:52ch}
-.ct .hbtn .btn{background:var(--mint);color:var(--deep)}
-.ct .hbtn .btn.o{background:transparent;color:var(--mint);box-shadow:inset 0 0 0 1.5px var(--mint)}
-.note{margin-top:30px;font-size:12px;color:var(--mut)}
-/* ---- Matcha bento theme (dark charcoal + matcha green) ---- */
-body{font-family:var(--sans);background:var(--cream)}
-.name,.sh h2,.bc h3,.bc .big,.kp b,.pst b,.lv .vc h3,.gm h3,.lc h3,.cs h3,.ar h4,.ab h3,.ct h2,.ab2 h4,.ba div,.loop div,.stp b,.how b,.tag,.brand i{font-family:var(--serif);font-weight:800;font-style:normal;letter-spacing:-.01em}
-.sh h2,.name,.ct h2{text-transform:uppercase;letter-spacing:.01em}
-.hero{background:var(--deep);margin:-62px 10px 0;border-radius:0 0 34px 34px;color:#f1f5e6}
-.hero .lines{opacity:.07}
-.hero .eb{color:var(--mint)}
-.name{font-size:clamp(38px,6.2vw,88px);line-height:1.02;color:#fff}
-.name span+span{margin-left:0}
-.tag{font-weight:600;font-size:clamp(18px,2.2vw,26px);color:#e8f0d8}
-.tag em{color:var(--mint);font-style:normal}
-.hsub{color:#bccaa8}
-.hchips span{background:transparent;color:#e8f0d8;box-shadow:inset 0 0 0 1px #8fb561;font-weight:500}
-.hero .btn{background:var(--mint);color:var(--deep)}
-.hero .btn.o{background:transparent;color:var(--mint);box-shadow:inset 0 0 0 1.5px var(--mint)}
-.hero svg.orb stop:first-child{stop-color:#b5d57d}.hero svg.orb stop:last-child{stop-color:#46702f}
-.kp{margin:14px 0 0}
-.kp>div:nth-child(2){background:var(--deep2)}
-.kp>div:nth-child(3){background:#e2eacd;color:var(--deep)}.kp>div:nth-child(3) b{color:var(--deep2)}.kp>div:nth-child(3) span{color:var(--soft)}.kp>div:nth-child(3) small{color:var(--mut)}
-.kp b{font-weight:800}
-.sh .n{color:var(--acc)}
-.bc.sg,.gm{background:var(--sage2)}
-.bc.dk .tg,.tg2{font-weight:700}
-.bar .u{background:var(--deep2)}
-.ab2 .af{background:var(--deep)}
-.lc:nth-child(3n+1){background:var(--sage2)}
-.fbtn{border-color:var(--deep)}
-.ct{background:linear-gradient(135deg,#46702f,#2f4d22);margin-left:10px;margin-right:10px}
-.ct .hbtn .btn{background:#fff;color:var(--deep)}
-.ct .hbtn .btn.o{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #fff}
-.cta{background:var(--deep2)}
-.pill{background:#fafbf4ee}
-.brand i{color:var(--deep2)}
-@media(max-width:820px){.hero{margin-left:0;margin-right:0}}@media(max-width:820px){
-.nav .right{display:contents}
-.nav .brand,.nav .links,.nav .lang,.nav .cta{pointer-events:auto}
-.nav{flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:8px}
-.brand{order:1;margin-right:auto}.lang{order:2}.cta{order:3}
-.links{order:4;flex:0 0 100%;max-width:100%;overflow-x:auto;scrollbar-width:none}
-.links::-webkit-scrollbar{display:none}
-.brand{padding:9px 14px;font-size:13.5px}.cta{padding:9px 14px;font-size:13px}.lang span{padding:5px 8px}
-html,body{overflow-x:hidden}
-}.cs .bf{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:4px}
-.cs .bf>div{background:var(--sage2);border-radius:14px;padding:12px 14px}
-.cs .bf small{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--c);margin-bottom:4px}
-.cs .bf p{font-size:13.5px;line-height:1.45;color:var(--ink)}
-@media(max-width:760px){.cs .bf{grid-template-columns:1fr}}
-</style>
-</head>
-<body>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111,#f2f3f5);--soft:light-dark(#f1f1ef,#1b2028);--mute:light-dark(#555,#b4bac4);--rule:light-dark(#d4d4d0,#39404b);
+--blue:#0a53e0;--red:#d0211a;--amber:#ffb400;--green:#007a45;--night:#12151b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0}a{color:inherit;text-underline-offset:3px}svg,img,video{display:block;max-width:100%}
+.band{padding:clamp(44px,6vw,88px) max(5vw,16px)}.in{max-width:1200px;margin:auto}
+h1{font-size:clamp(34px,4.7vw,60px);line-height:1.08;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(28px,3.8vw,46px);line-height:1.12;font-weight:800;letter-spacing:-.015em;max-width:20ch;text-wrap:balance}
+h3{font-size:19px;line-height:1.3;font-weight:800}.lead{font-size:18px;max-width:58ch;margin-top:14px}.small{font-size:14px}.mute{color:var(--mute)}
+.blue{background:var(--blue);color:#fff}.red{background:var(--red);color:#fff}.amber{background:var(--amber);color:#111}.night{background:var(--night);color:#f2f3f5}.soft{background:var(--soft)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);display:flex;align-items:center;gap:6px 22px;padding:8px max(5vw,16px)}
+nav b{margin-right:auto;font-weight:800}nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 0}nav a:hover{text-decoration:underline}
+button,.btn{font:inherit;font-weight:600;line-height:1.3;min-height:44px;padding:10px 18px;border-radius:10px;border:2px solid currentColor;background:none;color:inherit;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}button:hover,.btn:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}.amber :focus-visible{outline-color:#111}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hero>div{padding:clamp(28px,4.4vw,68px) max(5vw,16px)}
+.hero .say{display:flex;flex-direction:column;justify-content:center;padding-right:clamp(20px,3vw,48px);padding-left:max(5vw,16px,calc((100vw - 1200px)/2))}.hero .pic{padding:clamp(20px,3vw,44px);display:flex;flex-direction:column;justify-content:center}
+.pic svg{width:100%;height:auto;max-height:62vh}.pic rect{transition:transform .9s cubic-bezier(.6,0,.2,1),opacity .6s}.pic path{transition:opacity .5s}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.seg button[aria-pressed=true]{background:#fff;color:#111;border-color:#fff}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}.kpi b{display:block;font-size:clamp(38px,4.6vw,62px);line-height:1;font-weight:800;letter-spacing:-.03em}.kpi span{display:block;margin-top:10px;font-weight:600}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:clamp(28px,4vw,64px);align-items:center}
+.sq{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.sq i{aspect-ratio:1;border-radius:8px;background:#111}.lbl{font-weight:800;margin-bottom:10px}
+.day{display:flex;gap:4px;height:58px;margin:8px 0 22px}.day i{flex:1;border-radius:6px;background:repeating-linear-gradient(135deg,transparent 0 6px,color-mix(in srgb,var(--ink) 32%,transparent) 6px 8px);border:1.5px solid var(--ink)}.day i.t{background:var(--blue);border-color:var(--blue)}.day i.n{border:1.5px dashed var(--rule);background:none}
+.cap{display:flex;height:52px;border-radius:8px;overflow:hidden;font-weight:800;margin-top:8px}.cap div{display:flex;align-items:center;padding:0 12px}
+.mig{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);gap:12px;align-items:center}.mig>div:not(.arrow){border-radius:14px;padding:16px;border:2px solid #fff}.mig .new{background:#fff;color:#111}.mig p{font-weight:800;font-size:clamp(17px,2vw,23px);line-height:1.2;margin-top:12px}.mig small{display:block;font-size:14px;font-weight:400}.arrow{font-size:30px;text-align:center;font-weight:800}
+.tests{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:32px}.tests article{background:var(--bg);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.fl{display:grid;gap:6px;font-size:14px}.fl div{display:grid;grid-template-columns:56px 1fr;gap:6px;align-items:center}.fl i{height:14px;border-radius:4px;background:var(--green)}.fl i.e{background:none;border:1.5px dashed #d0211a}
+.time{font-size:30px;font-weight:800;line-height:1.1}dl{margin:0;display:grid;gap:8px;font-size:15px}dt{font-weight:800}dd{margin:0}
+.fb{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 20px}.fb button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:18px}.card{border-radius:16px;overflow:hidden;background:var(--soft);display:flex;flex-direction:column;text-decoration:none}
+.card .art{padding:16px;height:148px;display:grid;place-items:center}.card .art svg{width:100%;height:116px}.card .tx{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}.card p{font-size:15px}.card .go{margin-top:auto;padding-top:6px;font-weight:800;text-decoration:underline;text-underline-offset:4px}a.card:hover h3{text-decoration:underline}.meta{font-size:14px;color:var(--mute);font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:34px 0 0;padding:0;list-style:none}.steps li{border-top:8px solid var(--c);padding:18px 16px 0 0;position:relative}.steps li::before{content:"";position:absolute;top:-17px;left:0;width:26px;height:26px;border-radius:50%;background:var(--soft);border:6px solid var(--ink)}
+.tl{display:grid;gap:22px;margin:22px 0 0}.tl div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;border-top:1px solid var(--rule);padding-top:16px}
+details{border-top:1px solid var(--rule);padding:14px 0}summary{cursor:pointer;font-weight:800;min-height:32px}
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(940px,100vw);max-width:100vw;max-height:100dvh;height:100dvh;margin:0 0 0 auto}dialog::backdrop{background:rgb(0 0 0/.6)}
+.dh{padding:18px clamp(16px,4vw,44px) 30px}.dh button{float:right;margin-left:12px}.dh h2{font-size:clamp(25px,3.2vw,36px);max-width:26ch;clear:both;padding-top:14px}.db{padding:26px clamp(16px,4vw,44px) 60px}
+.br{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px;margin-bottom:30px}.br div{border-top:5px solid var(--ink);padding-top:12px}
+.sec{border-top:1px solid var(--rule);padding:20px 0}.sec h3{margin-bottom:8px}.sec p,.sec li{max-width:72ch}.sec ul{padding-left:20px}.sec li{margin:8px 0}
+.rt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.rt b,.rt span{border-radius:8px;padding:7px 12px;font-size:14px;background:var(--soft)}.rt b{background:var(--ink);color:var(--bg)}
+.kb{display:grid;grid-template-columns:repeat(7,150px);gap:8px;overflow-x:auto;padding-bottom:8px}.kb>div{background:var(--soft);border-radius:10px;padding:10px;font-size:14px}.kb i{display:block;font-style:normal;background:var(--bg);border-radius:7px;padding:8px;margin-top:8px}.kb i.late{background:var(--red);color:#fff}
+.wf{overflow-x:auto;margin-top:18px}.wf svg{width:100%;min-width:940px;height:auto;max-width:none}
+#ait .tests{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:18px}#ait article{background:var(--soft)}
+.gm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px clamp(28px,4vw,64px);margin-top:40px}.gm>div{border-top:5px solid #fff;padding-top:14px}.gm p{margin-top:8px}
+.path{margin:18px 0 0;padding-left:24px;display:grid;gap:12px;max-width:58ch}.path li::marker{font-weight:800}.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px;margin-top:44px}.shots img{width:100%;height:auto;border-radius:12px;border:1px solid var(--rule)}.shots h3{margin:14px 0 4px}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.hero .say{padding-right:max(5vw,16px)}.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:minmax(0,1fr);gap:0}.steps li{border-top:0;border-left:8px solid var(--c);padding:0 0 24px 28px}.steps li::before{top:0;left:-17px}nav .l{display:none}}
+@media(max-width:600px){.tl div{grid-template-columns:minmax(0,1fr);gap:4px}.mig{grid-template-columns:minmax(0,1fr)}.arrow{transform:rotate(90deg)}nav{gap:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<nav><b>Vũ Thúy Quỳnh</b><a class="l" href="#work" data-vi="Dự án nổi bật">Selected work</a><a class="l" href="#game" data-vi="Game">Games</a><a class="l" href="#projects" data-vi="Tất cả dự án">All projects</a><a class="l" href="#about" data-vi="Về mình">About</a><button id="lang" aria-label="Đổi sang tiếng Việt">VI</button><a href="#contact" data-vi="Liên hệ">Contact</a></nav>
 
-<nav class="nav">
-  <div class="pill brand"><i>Q</i> Vũ Thúy Quỳnh</div>
-  <div class="right">
-    <div class="pill links"><a href="#noi-bat">Projects</a><a href="#lab">Builder's Lab</a><a href="#game">Game Systems</a><a href="#case">Implementation</a><a href="#luu-tru">Archive</a><a href="#ve-minh">About</a></div>
-    <button class="lang" id="langbtn" aria-label="Language"></button><a class="cta" href="#lien-he" data-en="Contact">Liên hệ</a>
-  </div>
-</nav>
+<header class="hero"><div class="say">
+<h1 data-vi="Mình biến quy trình rối thành hệ thống chạy được">I turn messy processes into systems that work</h1>
+<p class="lead" data-vi="Mình là Quỳnh. Mình tìm chỗ vận hành bị nghẽn, thiết kế lại quy trình, và tự xây công cụ cùng AI khi công cụ có sẵn chưa đủ.">I'm Quynh. I find where operations get stuck, redesign the process, and build tools with AI when the available ones fall short.</p>
+<div class="row"><a class="btn main" href="#work" data-vi="Xem dự án">See my work</a><a class="btn" href="CV_VuThuyQuynh_SO.pdf" target="_blank" rel="noopener" data-vi="Xem CV">View CV</a><a class="btn" href="https://drive.google.com/drive/folders/1pOYiuXgDH9BMdtXX4zYOn4P_96k7_O9z?usp=drive_link" target="_blank" rel="noopener" data-vi="Tài liệu minh chứng">Supporting documents</a></div>
+</div><div class="pic blue"><svg id="flow" viewBox="0 0 560 440" role="img" aria-label="A sample approval workflow going from 27 blocks to 14"></svg>
+<div class="seg"><button id="b0" aria-pressed="true" data-vi="Trước: 27 khối">Before: 27 blocks</button><button id="b1" aria-pressed="false" data-vi="Sau: 14 khối">After: 14 blocks</button></div>
+<p class="small" style="margin-top:12px" data-vi="Quy trình duyệt mẫu của một công ty sản xuất và xuất khẩu, khách đang dùng. Số khối là thật, vị trí các khối là minh họa.">Sample approval at a manufacturing and export company, now in use by the client. Block counts are real; the layout is illustrative.</p></div></header>
 
-<header class="hero" id="top">
-  <div class="lines"></div>
-  <svg class="orb" viewBox="0 0 400 400" aria-hidden="true"><defs><filter id="nz"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="4"/><feColorMatrix values="0 0 0 0 .1  0 0 0 0 .25  0 0 0 0 .12  0 0 0 .55 0"/></filter><radialGradient id="g" cx=".4" cy=".35"><stop offset="0" stop-color="#7fae82"/><stop offset="1" stop-color="#4f8a58"/></radialGradient></defs><clipPath id="cp"><circle cx="200" cy="200" r="190"/></clipPath><circle cx="200" cy="200" r="190" fill="url(#g)"/><g clip-path="url(#cp)"><rect width="400" height="400" filter="url(#nz)"/></g></svg>
-  <div class="in">
-    <div class="eb">Strategy · Operations · Business Analytics</div>
-    <h1 class="name"><span>Vũ Thúy</span><span>Quỳnh</span></h1>
-    <p class="tag">I turn messy processes into <em>systems that work.</em></p>
-    <p class="hsub" data-en="I analyze operational problems, redesign processes, and build tools when existing solutions fall short.">Mình phân tích vấn đề vận hành, thiết kế lại quy trình, và tự xây công cụ khi giải pháp có sẵn chưa đủ.</p>
-    <div class="hchips"><span data-en="Operations improvement">Cải tiến vận hành</span><span data-en="Process automation">Tự động hóa quy trình</span><span data-en="Data analysis">Phân tích dữ liệu</span><span data-en="Customer implementation">Triển khai cho khách hàng</span></div>
-    <div class="hbtn"><a class="btn" href="#noi-bat" data-en="See featured projects">Xem dự án nổi bật</a><a class="btn o" href="CV_VuThuyQuynh_SO.pdf" target="_blank" rel="noopener" data-en="View CV">Xem CV</a><a class="btn o" href="https://drive.google.com/drive/folders/1pOYiuXgDH9BMdtXX4zYOn4P_96k7_O9z?usp=drive_link" target="_blank" rel="noopener" data-en="Supporting documents">Tài liệu minh chứng</a></div>
-  </div>
-</header>
+<section class="band"><div class="in kpi">
+<div><b>89%</b><span data-vi="ít công sức hơn cho bảng lương hằng tháng">less effort on monthly payroll</span></div>
+<div><b data-vi="~21.000">~21,000</b><span data-vi="hồ sơ công ty chuyển sang hệ thống mới, đối chiếu từng trường">company records migrated and checked field by field</span></div>
+<div><b>12</b><span data-vi="dự án khách hàng mình dẫn, hỗ trợ thêm 5">client projects led, plus 5 supported</span></div>
+<div><b>~70</b><span data-vi="tester trong nhóm mình dựng và dẫn">testers in the team I built and led</span></div></div></section>
 
-<div class="wrap">
+<section class="band amber" id="work"><div class="in two"><div>
+<h2 data-vi="Bảng lương: 18 ngày công còn 2">Payroll: from 18 person-days to 2</h2>
+<p class="lead" data-vi="Trước đây 3 người mất 6 ngày nhập giờ tay và đếm bản ghi lớp cho khoảng 160 giáo viên. Mình dựng lại việc xếp lớp theo mã đơn và viết tự động hóa trên bảng tính.">Three people used to spend 6 days entering hours and counting class recordings for about 160 teachers. I rebuilt class assignment around order IDs and automated the spreadsheet.</p>
+<p class="lead" data-vi="Giờ một người làm trong 2 ngày, đã gồm vòng giáo viên xác nhận bảng giờ.">Now one person does it in 2 days, including the teachers' confirmation round.</p>
+<div class="row"><a class="btn" href="https://drive.google.com/drive/folders/1qPAGuq_F9NsZgsuypeIGNsRs7yKONgpv?usp=drive_link" target="_blank" rel="noopener" data-vi="Xem tài liệu lương">Payroll documents</a><a class="btn" href="https://drive.google.com/drive/folders/1JhfLzVPYYhZiLVJKSXDx8fA9Z7OJHFt2?usp=drive_link" target="_blank" rel="noopener" data-vi="Xem tài liệu xếp lớp">Class assignment documents</a></div></div>
+<figure><p class="lbl" data-vi="Trước: mỗi ô là một ngày công">Before: each square is one person-day</p><div class="sq" id="sq1"></div><p class="lbl" style="margin-top:26px" data-vi="Sau">After</p><div class="sq" id="sq2"></div></figure></div></section>
 
-<section class="kp" id="kpis"></section>
+<section class="band"><div class="in two"><figure>
+<p class="lbl" data-vi="Trước: ca cố định 4 giờ, trả cả lúc chờ">Before: fixed 4-hour shift, paid while waiting</p><div class="day" id="d1"></div>
+<p class="lbl" data-vi="Sau: slot 30 phút, trả theo bài test">After: 30-minute slots, paid per test</p><div class="day" id="d2"></div>
+<p class="small mute" data-vi="Màu xanh là lúc có bài test, gạch chéo là thời gian chờ có trả tiền. Hình minh họa một ca.">Blue is a test, hatching is paid waiting time. Illustration of one shift.</p>
+<p class="lbl" style="margin:26px 0 0" data-vi="1.568 slot có thể dùng trước khi cải tiến">1,568 potential slots before the change</p><div class="cap"><div class="blue" style="width:33%">513</div><div class="soft" style="width:67%" data-vi="1.055 không dùng">1,055 unused</div></div>
+<p class="small mute" style="margin-top:8px" data-vi="Số liệu công suất từ bản đề xuất của mình, không phải mức tiết kiệm sau cải tiến.">Capacity data from my proposal, not savings achieved after the change.</p></figure>
+<div><h2 data-vi="Ngừng trả tiền cho thời gian chờ">Stop paying for waiting time</h2>
+<p class="lead" data-vi="Mình nhận vận hành bài kiểm tra đầu vào khi chưa có quy trình chuẩn. Dữ liệu cho thấy khoảng 70% thời gian trực được trả tiền là ngồi chờ lịch hẹn.">I took over a placement test operation with no standard workflow. The data showed about 70% of paid standby time was spent waiting for bookings.</p>
+<p class="lead" data-vi="Mình đề xuất và cùng triển khai slot 30 phút, trả theo bài hoàn thành. Chi phí chờ cố định không còn. Mình dẫn nhóm khoảng 70 tester qua hơn 30 buổi đào tạo.">I proposed and helped roll out 30-minute slots paid per completed test, which ended fixed standby pay. I led about 70 testers through 30+ training sessions.</p>
+<div class="row"><a class="btn" href="https://drive.google.com/drive/folders/1iOIR_lw7cLDLEIJj_zbgQyyTH_JStP9i?usp=drive_link" target="_blank" rel="noopener" data-vi="Xem tài liệu">View documents</a></div></div></div></section>
 
-<section class="sec" id="noi-bat">
-  <div class="sh"><div><div class="n">01 · Selected Projects</div><h2>Selected Projects</h2></div><p data-en="The four things I am proudest of, one per capability: operations, automation, digital transformation, building products. Open “See details” for full context and results.">Bốn việc mình tự hào nhất, mỗi việc một nhóm năng lực: vận hành, tự động hóa, chuyển đổi số, tự xây sản phẩm. Bấm “Xem chi tiết” để đọc đủ bối cảnh và kết quả.</p></div>
-  <div class="bn" id="feat"></div>
-</section>
+<section class="band red"><div class="in two"><div>
+<h2 data-vi="Chuyển cả một công ty sang hệ thống mới">Moving a company to a new system</h2>
+<p class="lead" data-vi="Bán hàng và xử lý đơn nằm ở hai phần mềm rời nhau nên phải nhập hai lần. Mình giúp gom về một nền tảng, và cùng Claude xây công cụ chuyển thay vì làm tay.">Sales and order handling lived in two separate tools, so data was entered twice. I helped bring them onto one platform and built migration tools with Claude instead of moving things by hand.</p>
+<p class="lead" data-vi="Quy trình xử lý đơn cũng gọn từ 26 còn 13 khối.">Order handling also went from 26 blocks to 13.</p>
+<div class="row"><a class="btn" href="#cs-xnk" data-vi="Đọc case đầy đủ">Read the full case</a></div></div>
+<figure><div class="mig"><div><h3 data-vi="Hệ thống cũ">Old system</h3><p>10<small data-vi="quy trình">workflows</small></p><p>117<small data-vi="phiếu, có phiếu đang làm dở">tickets, some still in progress</small></p><p data-vi="~21.000&lt;small&gt;hồ sơ công ty&lt;/small&gt;">~21,000<small>company records</small></p></div><div class="arrow" aria-hidden="true">→</div>
+<div class="new"><h3 data-vi="Hệ thống mới">New system</h3><p data-vi="Dựng lại&lt;small&gt;từ bản mô tả đọc tự động&lt;/small&gt;">Rebuilt<small>from an extracted description</small></p><p data-vi="Đúng bước&lt;small&gt;kèm đủ file&lt;/small&gt;">Same step<small>with files attached</small></p><p data-vi="Đối chiếu&lt;small&gt;từng trường với bản gốc&lt;/small&gt;">Checked<small>field by field against the original</small></p></div></div></figure></div></section>
 
-<section class="sec" id="lab">
-  <div class="sh"><div><div class="n">02 · Builder's Lab</div><h2>Builder's Lab</h2></div><p data-en="When an available tool does not solve the problem, I build a replacement. The three standout tools are above, the other five below.">Khi công cụ có sẵn không giải quyết được vấn đề, mình tự xây một giải pháp thay thế. Ba công cụ nổi bật nhất ở trên, năm công cụ còn lại ở dưới.</p></div>
-  <div class="lv" id="labv"></div>
-  <div class="lsm" id="labg"></div>
-</section>
+<section class="band" id="assistant"><div class="in"><div class="two"><figure>
+<video controls muted playsinline preload="metadata" poster="demo-video/tro-ly-ai-poster.jpg" style="width:100%;border-radius:14px;border:1px solid var(--rule)"><source src="demo-video/tro-ly-ai-tiem-banh.mp4" type="video/mp4"></video>
+<p class="small mute" style="margin-top:10px" data-vi="Clip 79 giây, không tiếng. Mình đóng vai khách để thử và bắt được 3 lỗi của trợ lý. Thông tin của tiệm đã che, bảng của bếp dùng dữ liệu mẫu.">A silent 79-second clip with English captions. I order as a test customer and catch three mistakes the assistant makes. The shop's details are masked, and the kitchen board uses sample data.</p></figure>
+<div><h2 data-vi="Từ tin nhắn của khách đến bếp, không phải chép lại đơn">From a customer's message to the kitchen, with no retyping</h2>
+<p class="lead" data-vi="Luồng nhận đơn cho một chuỗi 3 tiệm bánh và pizza.">The order flow for a 3-shop bakery and pizza chain.</p>
+<ol class="path"><li data-vi="&lt;b&gt;Trợ lý AI chốt đơn.&lt;/b&gt; Nó trả lời khách, tra giá và điền thông tin đơn ngay trong lúc chat."><b>The AI assistant takes the order.</b> It replies, looks up prices and fills in the order during the chat.</li>
+<li data-vi="&lt;b&gt;Nhân viên kiểm tra tiền.&lt;/b&gt; Họ đối chiếu tài khoản rồi đánh dấu đã thanh toán."><b>Staff check the payment.</b> They check the bank account and mark the order as paid.</li>
+<li data-vi="&lt;b&gt;Đơn tự sang bếp.&lt;/b&gt; Đơn vào quy trình của đúng tiệm để bếp làm bánh rồi giao."><b>The order moves on by itself.</b> It enters the right shop's workflow for baking and delivery.</li>
+<li data-vi="&lt;b&gt;Bếp và chủ tiệm theo dõi trên một bảng.&lt;/b&gt; Đây là tiện ích Chrome mình tự làm cùng Claude."><b>The kitchen and owner follow it on one board.</b> This is a Chrome extension I built with Claude.</li></ol>
+<div class="row"><a class="btn" href="#cs-fnb" data-vi="Đọc case đầy đủ và cách mình kiểm tra AI">Full case and how I tested the AI</a></div></div></div>
+<div class="shots"><figure><a href="img/tiem-banh-board.jpg" target="_blank" rel="noopener"><img src="img/tiem-banh-board.jpg" loading="lazy" alt="Order board sorted by due time, sample data"></a><h3 data-vi="Đơn nào cần làm trước">Which order comes first</h3><p data-vi="Đếm ngược tới giờ khách lấy bánh, đơn gấp hiện màu đỏ.">A countdown to each due time, with urgent orders in red.</p></figure>
+<figure><a href="img/tiem-banh-gom.jpg" target="_blank" rel="noopener"><img src="img/tiem-banh-gom.jpg" loading="lazy" alt="Item totals across all orders, sample data"></a><h3 data-vi="Mỗi món cần làm bao nhiêu">How many of each item to bake</h3><p data-vi="Cộng số lượng từng món của mọi đơn trong ngày, chia theo khung giờ.">Totals for each item across the day's orders, split by time slot.</p></figure>
+<figure><a href="img/tiem-banh-ads.jpg" target="_blank" rel="noopener"><img src="img/tiem-banh-ads.jpg" loading="lazy" alt="Orders and cake revenue by ad, sample data"></a><h3 data-vi="Quảng cáo nào ra tiền">Which ads bring in money</h3><p data-vi="Số đơn và tiền bánh theo từng quảng cáo, không tính ship và đơn hủy.">Orders and cake revenue by ad, excluding shipping and cancelled orders.</p></figure></div>
+<p class="small mute" style="margin-top:14px" data-vi="Ba ảnh chụp từ tiện ích thật, với dữ liệu mẫu.">All three are screenshots of the real extension with sample data.</p></div></section>
+<section class="band blue" id="game"><div class="in"><div class="two"><div>
+<h2 data-vi="Nhìn một game mình chơi như bài toán vận hành">Reading a game I play as an operations problem</h2>
+<p class="lead" data-vi="Currency Wars trong Honkai: Star Rail: nguồn lực có hạn, mỗi lựa chọn kéo theo hệ quả, và game phản hồi để người chơi điều chỉnh.">Currency Wars in Honkai: Star Rail gives you limited resources, makes every choice count, and gives feedback so you can adjust.</p>
+<p class="lead" data-vi="Điều mình để ý là đánh đổi giữa máu và tiền. Thay vì dồn tiền mua nhân vật mạnh, mình dành tiền để tăng cấp, nhờ vậy tỉ lệ ra nhân vật hiếm và mạnh tăng rất nhanh. Nhưng vẫn phải đủ sức để sống sót, không thể bỏ hẳn một bên.">What I noticed is the trade-off between health and money. Instead of spending heavily on stronger characters, I put money into leveling up, which quickly raises the odds of rarer, stronger ones. I still need enough strength to survive, so neither side can be sacrificed.</p></div>
+<figure><svg viewBox="0 0 560 460" role="img" aria-label="A loop: resources, decisions, outcomes, feedback, then back to resources" style="width:100%;height:auto">
+<defs><marker id="gh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffb400"/></marker></defs>
+<g fill="none" stroke="#ffb400" stroke-width="5" marker-end="url(#gh)"><path d="M370 60Q470 60 470 184"/><path d="M470 276Q470 400 376 400" /><path d="M190 400Q90 400 90 276"/><path d="M90 184Q90 60 184 60"/></g>
+<g fill="#fff"><rect x="190" y="22" width="180" height="76" rx="12"/><rect x="376" y="192" width="180" height="76" rx="12"/><rect x="190" y="362" width="180" height="76" rx="12"/><rect x="4" y="192" width="180" height="76" rx="12"/></g>
+<g fill="#111" text-anchor="middle" font-size="19" font-weight="800"><text x="280" y="55" data-vi="Nguồn lực">Resources</text><text x="466" y="225" data-vi="Lựa chọn">Decisions</text><text x="280" y="395" data-vi="Kết quả">Outcomes</text><text x="94" y="225" data-vi="Phản hồi">Feedback</text></g>
+<g fill="#111" text-anchor="middle" font-size="15"><text x="280" y="79" data-vi="có hạn">limited</text><text x="466" y="249" data-vi="chọn và đánh đổi">choose, trade off</text><text x="280" y="419" data-vi="sau mỗi lượt">after each turn</text><text x="94" y="249" data-vi="chỉnh vòng sau">adjust next round</text></g>
+<g fill="#fff" text-anchor="middle"><text x="280" y="212" font-size="25" font-weight="800" data-vi="Máu">Health</text><text x="280" y="242" font-size="25" font-weight="800" data-vi="hay tiền?">or money?</text><text x="280" y="270" font-size="15" data-vi="sống sót hay lớn mạnh">survive or grow</text></g>
+</svg></figure></div>
+<div class="gm"><div><h3 data-vi="Góc nhìn thiết kế game">Game design perspective</h3><p data-vi="Căng thẳng giữa sống sót trước mắt và tiến triển lâu dài khiến người chơi phải đổi chiến thuật, thay vì đi theo một con đường cố định. Điều này có thể thúc đẩy việc thử nghiệm và chơi lại.">The tension between immediate survival and long-term progression pushes players to adapt instead of following one fixed path. This may support experimentation and replayability.</p></div>
+<div><h3 data-vi="Vì sao mình muốn sang ngành game">Why I want to move into games</h3><p data-vi="Mình chơi các game dịch vụ lâu dài như Honkai: Star Rail, Genshin Impact, Fate/Grand Order, Dead by Daylight. Mình để ý sự kiện, tiền tệ và banner giới hạn kéo người chơi quay lại mỗi ngày thế nào, và cân bằng được chỉnh ra sao trong game đồng đội hoặc bất đối xứng.">I play live-service games such as Honkai: Star Rail, Genshin Impact, Fate/Grand Order and Dead by Daylight. I pay attention to how events, currencies and limited banners bring players back daily, and how balance is tuned in team and asymmetric games.</p></div></div>
+<p class="small" style="margin-top:26px" data-vi="Đây là phân tích cá nhân, không phải dự án cho nhà phát hành. Phần thiết kế là giả thuyết của mình, không phải kết luận từ dữ liệu người chơi.">This is a personal analysis, not work for a publisher. The design view is my hypothesis, not a conclusion from player data.</p></div></section>
 
-<section class="sec" id="game">
-  <div class="sh"><div><div class="n">03 · Personal exploration</div><h2>Game Systems</h2></div><p data-en="A personal analysis of a game I genuinely play, not a commercial project or work for a publisher.">Phân tích cá nhân về một game mình thật sự chơi, không phải dự án thương mại hay dự án cho nhà phát hành.</p></div>
-  <div class="gm">
-    <div><div class="k">Honkai: Star Rail</div><h3>Exploring the decision-making systems in Currency Wars</h3><p style="color:var(--soft)" data-en="Resource allocation, strategic trade-offs, progression and replayability. I treat it as an operations problem: limited resources, every choice has consequences, and the game gives feedback so the player adjusts.">Phân bổ tài nguyên, đánh đổi chiến lược, tiến trình và khả năng chơi lại. Mình nhìn nó như một bài toán vận hành: nguồn lực có hạn, mỗi lựa chọn kéo theo hệ quả, và game phản hồi lại để người chơi điều chỉnh.</p><p style="margin-top:10px" data-en="What I noticed: the trade-off is health versus money. Instead of spending heavily to buy stronger characters, I put money into leveling up, which raises the odds of getting rarer, stronger characters much faster. But strength still has to be balanced, so I cannot sacrifice everything for one side.">Điều mình để ý: đây là đánh đổi giữa máu và tiền. Thay vì dồn tiền mua nhân vật cho mạnh lên, mình dành tiền để nâng cấp level, để tăng tỉ lệ ra nhân vật hiếm và mạnh hơn rất nhanh. Nhưng vẫn phải cân đối sức mạnh, không thể hy sinh hết cho một bên.</p><div style="margin-top:12px;background:#fff;border-radius:14px;padding:14px 16px"><div class="k" style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--acc)" data-en="Game design perspective">Góc nhìn thiết kế game</div><p style="margin-top:6px;font-size:14px;color:var(--soft)" data-en="By creating tension between immediate survival and long-term progression, the system encourages players to adapt their strategies rather than follow a single fixed path. This may support experimentation and replayability.">Khi tạo ra căng thẳng giữa việc sống sót trước mắt và tiến triển lâu dài, hệ thống khuyến khích người chơi điều chỉnh chiến thuật thay vì đi theo một con đường cố định. Điều này có thể thúc đẩy việc thử nghiệm và chơi lại.</p><p style="font-size:12px;color:var(--mut);margin-top:6px" data-en="A hypothesis about the design, not a conclusion from player data.">Đây là giả thuyết về thiết kế, không phải kết luận từ dữ liệu người chơi.</p></div></div>
-    <div class="loop"><div>Resources<small data-en="Limited resources">Nguồn lực có hạn</small></div><div>Decisions<small data-en="Choose and trade off">Chọn và đánh đổi</small></div><div>Outcomes<small data-en="Result of each turn">Kết quả sau mỗi lượt</small></div><div>Feedback<small data-en="Adjust next round">Điều chỉnh vòng sau</small></div></div>
-  </div>
-</section>
+<section class="band night" id="demo"><div class="in two"><video controls preload="metadata" playsinline poster="demo-video/poster.jpg" style="width:100%;border-radius:14px"><source src="demo-video/demo-theo-doi-chuyen-tau.mp4" type="video/mp4"></video>
+<div><h2 data-vi="Theo dõi chuyến tàu trên một màn hình">Every shipment on one screen</h2>
+<p class="lead" data-vi="Mình tự dựng cùng Claude: quy trình 9 bước và một tiện ích Chrome để xem, sửa phiếu và tự tạo báo cáo ngay trên bảng.">A self-initiated build with Claude: a 9-step workflow and a Chrome extension to view and edit tickets and create reports on the board.</p>
+<p class="lead" data-vi="Đây là bản demo, dữ liệu giả, chưa có kiểm thử tự động.">This is a demo with fake data and no automated tests yet.</p>
+<div class="row"><a class="btn" href="demo-extension/README.md" target="_blank" rel="noopener" data-vi="Tài liệu kỹ thuật">Technical docs</a></div></div></div>
+<div class="in" style="margin-top:48px"><h3 data-vi="Quy trình 9 bước phía sau">The 9-step workflow behind it</h3><div class="wf" id="wf" tabindex="0" role="group" aria-label="Workflow diagram"></div></div></section>
 
-<section class="sec" id="case">
-  <div class="sh"><div><div class="n">04 · Customer Implementation</div><h2>Customer Implementation</h2></div><p data-en="Where clients got stuck and what I did. Clients are anonymized; I have worked with clients in 7 industries (steel fabrication, F&B, interior design, accounting & tax, real estate, export manufacturing, construction). Each case opens in a fixed frame: context, problem, solution, result, lessons.">Khách vướng ở đâu, mình làm gì. Khách hàng đã ẩn danh; mình làm với khách ở 7 ngành (gia công thép, F&B, nội thất, kế toán – thuế, bất động sản, xuất nhập khẩu, xây dựng). Mỗi case mở ra theo khung: bối cảnh, vấn đề, giải pháp, kết quả, bài học.</p></div>
-  <div id="cases"></div>
-  <h3 style="font:400 26px var(--serif);margin:34px 0 12px" data-en="Smaller projects">Các dự án nhỏ hơn</h3>
-  <div class="lab" id="oth" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"></div>
-</section>
+<section class="band" id="projects"><div class="in"><h2 data-vi="Tất cả dự án">All projects</h2>
+<p class="lead" data-vi="Khách hàng thuộc 7 ngành và đã được ẩn danh. Bấm vào để đọc vấn đề, cách làm, kết quả và cả chỗ mình làm chưa tốt.">Clients span 7 industries and are anonymized. Open a project for the problem, the work, the result, and what I got wrong.</p>
+<div class="fb" id="fb" role="group" aria-label="Filter"></div><div class="cards" id="cards"></div></div></section>
 
-<section class="sec" id="luu-tru">
-  <div class="sh"><div><div class="n">05 · Project Archive</div><h2>Project Archive</h2></div><p data-en="Filter by capability. Detailed evidence lives in a separate Drive folder, linked per project.">Lọc theo nhóm năng lực. Tài liệu minh chứng chi tiết nằm ở thư mục Drive riêng, gắn theo từng dự án.</p></div>
-  <div class="fb" id="fb"></div>
-  <div id="arch"></div>
-</section>
+<section class="band soft"><div class="in"><h2 data-vi="Cách mình làm việc">How I work</h2><ol class="steps" id="steps"></ol>
+<div style="margin-top:44px"><details><summary data-vi="3 điều mình làm chưa tốt ở một buổi khảo sát">3 things I did not do well in one discovery meeting</summary><div id="mirror"></div></details></div></div></section>
 
-<section class="sec" id="ve-minh">
-  <div class="sh"><div><div class="n">06 · About Me</div><h2>About Me</h2></div></div>
-  <div class="ab" id="about"></div>
-</section>
+<section class="band" id="about"><div class="in"><h2 data-vi="Về mình">About me</h2><div class="tl" id="tl"></div></div></section>
 
-<section class="ct" id="lien-he">
-  <h2>Let's build something better.</h2>
-  <p id="cnote"></p>
-  <div class="hbtn" id="cbtn"></div>
-</section>
-
-<p class="note" data-en="Clients are anonymized. All figures come from real work; the self-built demo uses fake data and is labelled as such.">Khách hàng đã ẩn danh. Mọi số liệu lấy từ công việc thật, riêng phần demo tự dựng dùng dữ liệu giả và được ghi rõ.</p>
-</div>
+<footer class="band blue" id="contact"><div class="in"><h2 data-vi="Cùng làm cho mọi thứ chạy gọn hơn nhé">Let's make something run better</h2>
+<p class="lead" data-vi="Mình đang tìm vị trí về vận hành, cải tiến quy trình và tự động hóa, nơi mình được chịu trách nhiệm cho kết quả đo được.">I am looking for roles in operations, process improvement and automation where I own measurable results.</p>
+<div class="row"><a class="btn" href="mailto:quynhvt2309@gmail.com">quynhvt2309@gmail.com</a><a class="btn" href="https://www.linkedin.com/in/quynhvuciao" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="CV_VuThuyQuynh_SO.pdf" target="_blank" rel="noopener" data-vi="Xem CV">View CV</a></div>
+<p class="small" style="margin-top:34px" data-vi="Khách hàng đã ẩn danh. Số liệu lấy từ công việc thật; phần demo dùng dữ liệu giả và có ghi rõ.">Clients are anonymized. Figures come from real work; demos use fake data and are labelled.</p></div></footer>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
 
 <script>
-const ME = {
-  name: "HỌ TÊN CỦA BẠN",
-  who: "Implementation & Customer Success · Nền tảng quản trị doanh nghiệp Base",
-  contact: "Email: ... · Zalo/SĐT: ... · LinkedIn: ..."
-};
 const rptSvg=vi=>{const L=vi?{k1:"Đã thanh toán",k2:"Đang xử lý",k3:"Bị từ chối",ch:"Chi tiêu theo dự án (chia theo khoản mục)",c1:"Chi phí văn phòng",c2:"Chi phí ngoại giao",p:"Dự án",cap:"Minh họa lại từ báo cáo mẫu, đã ẩn tên dự án và khách. Dữ liệu thử nghiệm."}:{k1:"Paid",k2:"In progress",k3:"Rejected",ch:"Spend by project (split by category)",c1:"Office costs",c2:"Entertainment costs",p:"Project",cap:"Illustration redrawn from a sample report, project and client names hidden. Test data."};
-const bars=[["A",.02,1],["B",1,1],["C",.95,2],["D",1,1],["E",.02,2],["F",.9,2]].map((b,i)=>{const h=Math.round(b[1]*78);return `<rect x="${344+i*48}" y="${240-h}" width="34" height="${h}" rx="4" fill="${b[2]===1?"#7aa24f":"#26301f"}"/><text x="${361+i*48}" y="254" font-size="9" text-anchor="middle" fill="#394633" font-family="sans-serif">${b[0]}</text>`}).join("");
-const kp=[[L.k1,"233.900.000",16,"#26301f"],[L.k2,"0",16+98,"#46702f"],[L.k3,"12.750.000",16+196,"#b9702a"]].map(([a,b,x,c])=>`<rect x="${x}" y="52" width="90" height="62" rx="10" fill="#e2eacd"/><text x="${x+8}" y="70" font-size="9" fill="#394633" font-family="sans-serif">${a}</text><text x="${x+8}" y="98" font-size="${b.length>3?13:20}" font-weight="800" fill="${c}" font-family="sans-serif">${b}</text>`).join("");
-return `<svg viewBox="0 0 640 290" role="img" aria-label="${L.cap}" style="width:100%;height:auto;display:block;border-radius:14px;margin-bottom:10px"><rect width="640" height="290" rx="16" fill="#fbfaf1" stroke="#d3dabf"/><text x="16" y="30" font-size="15" font-weight="800" fill="#26301f" font-family="sans-serif">${vi?"BÁO CÁO PHÂN BỔ CHI PHÍ":"COST ALLOCATION REPORT"}</text>${kp}<text x="16" y="146" font-size="11" font-weight="700" fill="#26301f" font-family="sans-serif">${vi?"Theo khoản mục":"By category"}</text><rect x="16" y="154" width="290" height="20" fill="#26301f"/><text x="24" y="168" font-size="10" fill="#fff" font-family="sans-serif">${vi?"Khoản mục":"Category"}</text><text x="296" y="168" font-size="10" fill="#fff" text-anchor="end" font-family="sans-serif">${vi?"Tổng chi":"Total"}</text><text x="24" y="192" font-size="11" fill="#394633" font-family="sans-serif">${L.c1}</text><text x="296" y="192" font-size="11" text-anchor="end" fill="#394633" font-family="sans-serif">122.600.000</text><text x="24" y="214" font-size="11" fill="#394633" font-family="sans-serif">${L.c2}</text><text x="296" y="214" font-size="11" text-anchor="end" fill="#394633" font-family="sans-serif">111.300.000</text><text x="336" y="146" font-size="11" font-weight="700" fill="#26301f" font-family="sans-serif">${L.ch}</text>${bars}<text x="16" y="278" font-size="10" fill="#657260" font-family="sans-serif">${L.cap}</text></svg>`};const INDUSTRIES = {
+const bars=[["A",.02,1],["B",1,1],["C",.95,2],["D",1,1],["E",.02,2],["F",.9,2]].map((b,i)=>{const h=Math.round(b[1]*78);return `<rect x="${344+i*48}" y="${240-h}" width="34" height="${h}" rx="4" fill="${b[2]===1?"#0a53e0":"#111111"}"/><text x="${361+i*48}" y="254" font-size="9" text-anchor="middle" fill="#333333" font-family="sans-serif">${b[0]}</text>`}).join("");
+const kp=[[L.k1,"233.900.000",16,"#111111"],[L.k2,"0",16+98,"#007a45"],[L.k3,"12.750.000",16+196,"#d0211a"]].map(([a,b,x,c])=>`<rect x="${x}" y="52" width="90" height="62" rx="10" fill="#f1f1ef"/><text x="${x+8}" y="70" font-size="9" fill="#333333" font-family="sans-serif">${a}</text><text x="${x+8}" y="98" font-size="${b.length>3?13:20}" font-weight="800" fill="${c}" font-family="sans-serif">${b}</text>`).join("");
+return `<svg viewBox="0 0 640 290" role="img" aria-label="${L.cap}" style="width:100%;height:auto;display:block;border-radius:14px;margin-bottom:10px"><rect width="640" height="290" rx="16" fill="#ffffff" stroke="#d4d4d0"/><text x="16" y="30" font-size="15" font-weight="800" fill="#111111" font-family="sans-serif">${vi?"BÁO CÁO PHÂN BỔ CHI PHÍ":"COST ALLOCATION REPORT"}</text>${kp}<text x="16" y="146" font-size="11" font-weight="700" fill="#111111" font-family="sans-serif">${vi?"Theo khoản mục":"By category"}</text><rect x="16" y="154" width="290" height="20" fill="#111111"/><text x="24" y="168" font-size="10" fill="#fff" font-family="sans-serif">${vi?"Khoản mục":"Category"}</text><text x="296" y="168" font-size="10" fill="#fff" text-anchor="end" font-family="sans-serif">${vi?"Tổng chi":"Total"}</text><text x="24" y="192" font-size="11" fill="#333333" font-family="sans-serif">${L.c1}</text><text x="296" y="192" font-size="11" text-anchor="end" fill="#333333" font-family="sans-serif">122.600.000</text><text x="24" y="214" font-size="11" fill="#333333" font-family="sans-serif">${L.c2}</text><text x="296" y="214" font-size="11" text-anchor="end" fill="#333333" font-family="sans-serif">111.300.000</text><text x="336" y="146" font-size="11" font-weight="700" fill="#111111" font-family="sans-serif">${L.ch}</text>${bars}<text x="16" y="278" font-size="10" fill="#555555" font-family="sans-serif">${L.cap}</text></svg>`};const INDUSTRIES = {
  thep:{name:"Gia công thép",color:"#4a6a8a"},
  fnb:{name:"F&B",color:"#a0662b"},
   noithat:{name:"Nội thất",color:"#1f8a52"},
@@ -438,7 +232,7 @@ const SK = [
  fails:[
   "<b>Đơn lệch tiền.</b> Khách đã chuyển khoản đủ nhưng đơn vẫn ghi “còn phải thu” cả giá bánh, vì ô “đã chuyển bao nhiêu” bị trống. Mình sửa công thức: đã thanh toán đủ thì tiền bánh còn thu bằng 0, tiền ship tính riêng, ship bằng 0 thì không hiện dòng ship.",
   "<b>Doanh thu quảng cáo tính nhầm.</b> Ban đầu mình tính cả tiền ship. Mình đổi sang chỉ tính tiền bánh sau giảm giá.",
-  "<b>Giờ lệch 7 tiếng.</b> Khách hẹn 18:30 nhưng đơn ghi 01:30 sáng hôm sau, vì giờ do AI điền không kèm múi giờ nên bị hiểu là giờ quốc tế. Mình tìm ra nguyên nhân và sửa tay vài đơn, <b>nhưng chưa sửa tận gốc.</b>",
+  "<b>Giờ lệch 7 tiếng.</b> Khách hẹn 18:30 nhưng đơn ghi 01:30 sáng hôm sau, vì giờ do AI điền không kèm múi giờ nên bị hiểu là giờ quốc tế. Mình tìm ra nguyên nhân và bổ sung thông tin múi giờ vào lời dặn cho AI.",
   "<b>AI để trống nhiều ô.</b> Giao AI điền 7 ô một lúc thì nó bỏ trống hoặc trả linh tinh. Mình tách thành từng bước nhỏ, mỗi bước một ô, rồi dặn AI hiểu viết tắt của tiệm và bổ sung món còn thiếu trong thực đơn. Sau khi tách, đơn thử điền đầy đủ hơn hẳn.",
   "<b>Mình tạm dừng một luồng AI mà đồng nghiệp đã cài, chưa hỏi trước.</b> Khi được hỏi mình nói rõ và bật lại theo ý họ.",
   "<b>Thử một AI khác</b> để ghi đơn thì kết quả kém hơn trong lần thử, nên mình trả về AI cũ. Mình chỉ thử trên một đơn nên không kết luận chắc.",
@@ -692,7 +486,7 @@ const CASES_EN=[
  fails:[
   "<b>Orders showed the wrong amount due.</b> A customer had paid in full but the order still said the whole cake price was due, because the “amount transferred” field was empty. I fixed the formula: once paid in full, the cake amount due is 0, shipping is counted separately, and a zero shipping fee shows no shipping line.",
   "<b>Ad revenue was miscounted.</b> At first I included shipping. I changed it to count only the cake price after discount.",
-  "<b>Times were off by 7 hours.</b> A customer asked for 18:30 but the order said 01:30 the next morning, because the time filled in by the AI carried no time zone and was read as international time. I found the cause and corrected a few orders by hand, <b>but I have not fixed it at the root.</b>",
+  "<b>Times were off by 7 hours.</b> A customer asked for 18:30 but the order said 01:30 the next morning, because the time filled in by the AI carried no time zone and was read as international time. I found the cause and added the time zone to the AI's instructions.",
   "<b>The AI left many fields empty.</b> Asking it to fill 7 fields at once made it skip some or return junk. I split it into small steps, one field each, told it to understand the shop's abbreviations, and added missing items to the menu. After the split, test orders came out much more complete.",
   "<b>I paused an AI flow a colleague had set up without asking first.</b> When asked, I said so and turned it back on the way they wanted.",
   "<b>I tried a different AI</b> for recording orders and it did worse in that test, so I went back to the old one. I tried it on one order only, so I do not draw a firm conclusion.",
@@ -878,201 +672,111 @@ const BRIEF={
  bds:{vi:["Một khoản ứng phải chia cho nhiều dự án, còn Base chưa tính được cách chia này.","Lấy dữ liệu ra bảng tính ngoài Base và dựng báo cáo phân bổ chi phí đúng cách công ty chia.","Đội kế toán và ban lãnh đạo dùng báo cáo, dữ liệu gốc vẫn nằm trên Base."],en:["One advance has to be split across many projects, and Base could not yet calculate that split.","Pulled the data into a spreadsheet outside Base and built a cost allocation report that follows how the company divides costs.","The accounting team and management use the report, while the source data stays on Base."]},
  xnk:{vi:["Bán hàng và xử lý đơn nằm ở hai phần mềm tách rời, việc báo tay qua lại và nhập dữ liệu hai lần.","Viết bản phân tích giá trị cho phòng Filler, dựng quy trình theo từng phòng, tự viết công cụ chuyển 10 quy trình.","Quy trình khách đang dùng gọn hơn gần một nửa số khối (27→14, 26→13), 10 quy trình chuyển sang hệ thống mới, có hướng dẫn nối bán hàng sang xử lý đơn."],en:["Sales and order handling lived in two separate tools, with hand-reported work and data entered twice.","Wrote a value analysis for the Filler department, built the workflows per department, and built a tool to migrate 10 workflows.","The workflows the client now uses have nearly half the blocks (27→14, 26→13), 10 workflows moved to the new system, plus a guide linking sales to order handling."]}
 };
-function steelFlow(){
- const box=(x,strong)=>`<span style="display:inline-block;border:1px solid var(--line);border-radius:10px;padding:5px 10px;font-size:13px;font-weight:600;background:${strong?"var(--sage2)":"#fff"}">${x}</span>`;
- const ops=[T("Cắt","Cut"),T("Uốn","Bend"),T("Hàn","Weld"),T("Sơn","Paint")];
- const route=(name,use)=>`<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px">${box(name,true)}${use.map(i=>`<span>→</span>${box(ops[i])}`).join("")}<span>→</span>${box(T("Kiểm hàng","Check"))}</div>`;
- return `<div>${box(T("Quy trình theo đơn: một đơn, nhiều dòng sản phẩm","Order workflow: one order, many product lines"),true)}<div style="margin-left:18px;border-left:2px solid var(--line);padding-left:14px">${route(T("Sản phẩm A","Product A"),[0,1,2,3])}${route(T("Sản phẩm B","Product B"),[0,2])}${route(T("Sản phẩm C","Product C"),[1,3])}</div><p style="font-size:12px;color:var(--mut)">${T("Sơ đồ minh họa cách tách, không phải dữ liệu của khách.","Illustration of the split, not client data.")}</p></div>`;
+
+{
+const id=i=>document.getElementById(i),en=()=>LANG==="en";
+/* draft-only text additions to the bakery case */
+{const i=CASES.findIndex(c=>c.ind==="fnb");
+CASES[i].did[1]="Mỗi cơ sở một hộp thư riêng, khách nhắn vào đâu thì tin nằm đúng tiệm đó. Bọn mình cài <b>trợ lý AI trả lời khách</b>: tra bảng giá, gửi menu và câu trả lời mẫu, điền thông tin đơn trong lúc trò chuyện, đọc ảnh chuyển khoản để ghi số tiền, và chuyển cho nhân viên khi cần. Nhân viên vẫn phải đối chiếu tiền về tài khoản và báo phí ship.";
+CASES_EN[i].did[1]="One inbox per shop, so a customer's message lands in the right shop. We set up an <b>AI assistant that replies to customers</b>: it looks up prices, sends the menu and approved replies, fills in the order during the chat, reads transfer receipts to record the amount, and hands over to staff when needed. Staff still check the money in the bank account and quote shipping.";
+CASES[i].fails.push("<b>Trợ lý gửi số tài khoản khi chưa báo tổng tiền.</b> Mình phát hiện khi đóng vai khách đặt thử. Lời dặn yêu cầu tóm tắt đơn kèm tổng tiền trước, nhưng lần này nó bỏ qua bước đó.");
+CASES_EN[i].fails.push("<b>The assistant sent bank details before giving the total.</b> I caught this while ordering as a test customer. Its instructions say to summarise the order with the total first, but this time it skipped that step.");
+for(const c of [CASES[i],CASES_EN[i]])c.fails=c.fails.filter(x=>!/^<b>(Giờ lệch 7|AI để trống|Times were off|The AI left many)/.test(x));
+BRIEF.fnb.vi[1]="Dẫn dự án cùng Claude: trợ lý AI trả lời khách và điền đơn, đơn tự chuyển sang đúng tiệm, tự làm tiện ích bảng đơn theo hạn cần bánh.";
+BRIEF.fnb.en[1]="Led the project with Claude: an AI assistant replies to customers and fills in orders, orders move to the right shop, and I built a due-time board extension."}
+/* hero */
+const N=27,rnd=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(77);
+const A=[...Array(N)].map((_,i)=>[18+(i%6)*88+rnd()*30-8,14+(i/6|0)*84+rnd()*40-12]);
+const B=[...Array(14)].map((_,i)=>{const r=i/4|0,c=i%4;return [24+(r%2?3-c:c)*138,34+r*104]});
+const mid=(p,w,h)=>`${p[0]+w/2} ${p[1]+h/2}`;let mess="";
+for(let i=0;i<N;i++){const a=A[i],b=A[(i*7+5)%N];mess+=`M${mid(a,64,36)}Q${rnd()*540} ${rnd()*420} ${mid(b,64,36)}`}
+id("flow").innerHTML=`<path id="m" d="${mess}" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path id="o" d="M${B.map(p=>mid(p,98,56)).join("L")}" fill="none" stroke="#ffb400" stroke-width="8" stroke-linejoin="round" opacity="0"/>`+A.map((p,i)=>`<rect width="98" height="56" rx="10" fill="${i===13?"#ffb400":"#fff"}"/>`).join("");
+const rs=[...id("flow").querySelectorAll("rect")];
+const setFlow=s=>{rs.forEach((r,i)=>{const p=s&&i<14?B[i]:A[i];r.style.transform=`translate(${p[0]}px,${p[1]}px) scale(${s?1:.65})`;r.style.opacity=s&&i>13?0:1});id("m").style.opacity=s?0:1;id("o").style.opacity=s?1:0;id("b0").setAttribute("aria-pressed",!s);id("b1").setAttribute("aria-pressed",!!s)};
+let touched=false;setFlow(matchMedia("(prefers-reduced-motion:reduce)").matches?1:0);
+id("b0").onclick=()=>{touched=true;setFlow(0)};id("b1").onclick=()=>{touched=true;setFlow(1)};setTimeout(()=>{if(!touched)setFlow(1)},1800);
+id("sq1").innerHTML="<i></i>".repeat(18);id("sq2").innerHTML="<i></i>".repeat(2);
+id("d1").innerHTML=[0,1,0,0,0,1,0,0].map(t=>`<i class="${t?"t":""}"></i>`).join("");id("d2").innerHTML=[0,1,0,0,0,1,0,0].map(t=>`<i class="${t?"t":"n"}"></i>`).join("");
+
+/* cards */
+const COL={thep:"night",fnb:"amber",noithat:"blue",ketoan:"red",bds:"amber",xnk:"red",xaydung:"blue",thucpham:"night"};
+const SHORT={thep:["Một đơn, nhiều đường sản xuất","One order, many production routes"],fnb:["Trợ lý AI nhận đơn bánh, bếp thấy ngay trên bảng","AI takes cake orders, the kitchen sees them on a board"],noithat:["Mọi công trình trên một bảng","Every project on one board"],ketoan:["121 công ty khách, một cách quản lý gọn hơn","121 client companies, one simpler structure"],bds:["Một khoản ứng chia cho nhiều dự án","One advance split across many projects"],xnk:["Bán hàng chốt xong, phòng sau tự có việc","Sales closes, the next team gets the task"],xaydung:["Báo cáo cho người ở công trường","A report for people on site"],thucpham:["Gom đơn mua nguyên liệu (demo)","Merging ingredient requests (demo)"]};
+const st='fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"',tx=(x,y,s,t)=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="800" fill="currentColor" text-anchor="middle">${t}</text>`;
+const ART={
+thep:()=>`<g ${st}><path d="M20 58H60L85 22H220M60 58H220M60 58L85 94H220"/></g><g fill="currentColor"><circle cx="20" cy="58" r="11"/>${[[110,22],[150,22],[190,22],[110,58],[190,58],[150,94]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="9"/>`).join("")}</g>`,
+fnb:()=>[[14,"16:00",150],[48,"17:30",104],[82,"18:30",60]].map(r=>`<rect x="78" y="${r[0]}" width="${r[2]}" height="22" rx="6" fill="currentColor"/><text x="10" y="${r[0]+17}" font-size="17" font-weight="800" fill="currentColor">${r[1]}</text>`).join(""),
+noithat:()=>[2,2,1,1,1,3,0].map((n,i)=>`<rect x="${6+i*33}" y="6" width="28" height="104" rx="6" fill="currentColor" opacity=".25"/>`+[...Array(n)].map((_,j)=>`<rect x="${10+i*33}" y="${12+j*28}" width="20" height="22" rx="4" fill="${i===4?"#ffb400":"currentColor"}"/>`).join("")).join(""),
+ketoan:()=>[...Array(121)].map((_,i)=>`<rect x="${8+(i%18)*12.6}" y="${12+(i/18|0)*13.6}" width="9" height="9" rx="2" fill="currentColor"/>`).join(""),
+bds:()=>`<rect x="14" y="34" width="62" height="48" rx="9" fill="currentColor"/><g ${st}><path d="M80 58H112L134 22H160M112 58H160M112 58L134 94H160"/></g>${[[8,60],[44,44],[80,28]].map(r=>`<rect x="164" y="${r[0]}" width="${r[1]}" height="28" rx="6" fill="currentColor"/>`).join("")}`,
+xnk:()=>tx(60,76,58,"27")+tx(186,76,58,"14")+`<path d="M104 56H136M126 46L137 56L126 66" ${st}/>`,
+xaydung:()=>`<rect x="88" y="4" width="64" height="108" rx="12" ${st}/><g fill="currentColor"><rect x="100" y="20" width="40" height="18" rx="4"/><rect x="100" y="46" width="28" height="18" rx="4"/><rect x="100" y="72" width="36" height="18" rx="4"/></g>`,
+thucpham:()=>`<g ${st}><path d="M58 22L118 58M58 58H118M58 94L118 58M118 58H160"/></g><g fill="currentColor"><rect x="24" y="10" width="36" height="24" rx="5"/><rect x="24" y="46" width="36" height="24" rx="5"/><rect x="24" y="82" width="36" height="24" rx="5"/><rect x="160" y="34" width="58" height="48" rx="8"/></g>`};
+const ORDER=["xnk","fnb","ketoan","thep","noithat","bds","xaydung","thucpham"];let G="all";
+const strip=s=>s.replace(/<svg[\s\S]*?<\/svg>/g,"").replace(/<[^>]+>/g,"");
+const caseOf=k=>CS().find((c,i)=>CASES[i].ind===k);
+const CS=()=>en()?CASES.map((c,i)=>({...c,...CASES_EN[i]})):CASES;
+function list(){const r=ORDER.map(k=>{const c=caseOf(k);return {g:k==="thucpham"?"tool":"impl",k,h:T(...SHORT[k]),m:en()?INDUSTRIES_EN[k]:INDUSTRIES[k].name,p:BRIEF[k]?BRIEF[k][LANG][2]:strip(c.result),to:"#cs-"+k}});
+return [...r.slice(0,3),
+{g:"op",h:T("Bảng lương: 18 ngày công còn 2","Payroll: 18 person-days to 2"),m:"SunUni Academy",p:T("Hệ thống xếp lớp theo mã đơn và tự động hóa bảng tính.","Order-ID class assignment and spreadsheet automation."),to:"#work"},
+{g:"op",h:T("Vận hành bài kiểm tra đầu vào","Placement test operation"),m:"SunUni Academy",p:T("Từ ca cố định 4 giờ sang slot 30 phút, nhóm khoảng 70 tester.","From fixed 4-hour shifts to 30-minute slots, with about 70 testers."),to:"#work"},
+...r.slice(3),
+{g:"tool",h:T("Theo dõi chuyến tàu","Shipment tracking"),m:T("Demo, dữ liệu giả","Demo, fake data"),p:T("Tiện ích Chrome để xem, sửa phiếu và tự tạo báo cáo.","Chrome extension to view and edit tickets and create reports."),to:"#demo"},
+{g:"tool",h:T("Công cụ chuyển quy trình","Workflow migration tool"),m:T("10 quy trình đã chuyển","10 workflows moved"),p:T("Đọc quy trình cũ rồi dựng bản mới tự động.","Reads an old workflow and builds the new one."),to:"#cs-xnk"},
+{g:"tool",h:T("Công cụ tìm lỗi tự động hóa","Automation debugger"),p:T("Tìm nguyên nhân khi hệ thống báo thành công nhưng dữ liệu không đổi.","Finds the cause when the system reports success but the data does not change.")},
+{g:"tool",h:T("Công cụ đổi file khách sang file nhập","Client file converter"),p:T("Đổi Excel của khách thành file nhập hệ thống, có kiểm tra thứ tự việc.","Turns a client's Excel into an import file, with task-order checks.")},
+{g:"tool",h:T("Trang hướng dẫn sử dụng một file","Single-file user guide"),p:T("Ảnh khoanh nút, video, ô tìm kiếm. Gửi khách là xem được ngay.","Annotated screenshots, videos and search. Clients can open it right away.")},
+{g:"tool",h:T("Bộ chuẩn bị và tổng kết khảo sát","Discovery prep and recap kit"),p:T("Đi họp có sẵn giả thuyết, ra về có người, việc, hạn.","Walk in with hypotheses, leave with owners, tasks and deadlines.")},
+{g:"tool",h:T("Biểu mẫu đánh giá sau đào tạo","Post-training feedback form"),p:T("Trang web nhỏ thu phản hồi của người học.","A small web page that collects learner feedback.")}]}
+function cards(){const L=list(),F=[["all","Tất cả","All"],["impl","Triển khai cho khách","Client work"],["op","Vận hành","Operations"],["tool","Công cụ và demo","Tools and demos"]];
+id("fb").innerHTML=F.map(f=>`<button data-g="${f[0]}" aria-pressed="${G===f[0]}">${T(f[1],f[2])} (${f[0]==="all"?L.length:L.filter(x=>x.g===f[0]).length})</button>`).join("");
+id("cards").innerHTML=L.filter(x=>G==="all"||x.g===G).map(x=>{const t=x.to?"a":"div";return `<${t} class="card"${x.to?` href="${x.to}"`:""}>${x.k?`<div class="art ${COL[x.k]}"><svg viewBox="0 0 240 116" aria-hidden="true">${ART[x.k]()}</svg></div>`:""}<div class="tx">${x.m?`<span class="meta">${x.m}</span>`:""}<h3>${x.h}</h3><p>${x.p}</p>${x.to?`<span class="go">${x.k?T("Đọc case","Read case"):T("Xem","View")}</span>`:""}</div></${t}>`}).join("")}
+id("fb").onclick=e=>{const b=e.target.closest("button");if(b){G=b.dataset.g;cards();id("fb").querySelector(`[data-g=${G}]`).focus()}};
+
+/* case dialog */
+const ul=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join("")}</ul>`,sec=(h,b)=>b?`<div class="sec"><h3>${h}</h3>${b}</div>`:"";
+const steel=()=>{const o=[T("Cắt","Cut"),T("Uốn","Bend"),T("Hàn","Weld"),T("Sơn","Paint")];return [["A",[0,1,2,3]],["B",[0,2]],["C",[1,3]]].map(r=>`<div class="rt"><b>${T("Sản phẩm","Product")} ${r[0]}</b>${r[1].map(i=>`→ <span>${o[i]}</span>`).join(" ")} → <span>${T("Kiểm hàng","Check")}</span></div>`).join("")+`<p class="small mute">${T("Sơ đồ minh họa, không phải dữ liệu của khách.","Illustration, not client data.")}</p>`};
+const kan=()=>{const c=en()?KB_EN.cols:["Concept (mặt bằng, ý tưởng)","Thiết kế 3D","Triển khai hồ sơ","Báo giá & hợp đồng thi công","Thi công thô","Thi công đồ gỗ","Nghiệm thu – bàn giao"],d=["AB","CD","E","F","G","HIJ",""];return `<div class="kb" tabindex="0">${c.map((h,i)=>`<div><b>${h}</b>${[...d[i]].map(x=>`<i class="${i===4?"late":""}">${T("Nhà","House")} ${x}${i===4?"<br>"+T("Quá hạn 2 ngày",KB_EN.late):""}</i>`).join("")}</div>`).join("")}</div><p class="small mute">${T("Hình minh họa: mỗi công trình là một thẻ; thẻ quá hạn báo đỏ.",KB_EN.note)}</p>`};
+const aiTests=()=>{const card=(v,h,c,d)=>`<article>${v}<h3>${h}</h3><dl><div><dt>${T("Nguyên nhân","Cause")}</dt><dd>${c}</dd></div><div><dt>${T("Mình làm","What I did")}</dt><dd>${d}</dd></div></dl></article>`;
+return card(`<div class="fl">${[1,0,0,1,0,0,1].map((v,i)=>`<div><span>${T("Ô","Field")} ${i+1}</span><i class="${v?"":"e"}" style="width:${50+i*17%45}%"></i></div>`).join("")}</div>`,T("Giao 7 ô một lúc thì AI bỏ sót","Asked for 7 fields at once, AI skipped some"),T("Một lần giao quá nhiều việc, AI chưa hiểu viết tắt của tiệm.","Too much in one request, and the AI did not know the shop's abbreviations."),T("Tách mỗi bước một ô, dạy viết tắt, bổ sung thực đơn. Đơn thử đầy đủ hơn hẳn.","Split it into one field per step, taught it the abbreviations and completed the menu. Test orders came out much more complete."))
++card(`<div><p class="small">${T("Khách hẹn","Customer asked for")}</p><p class="time">18:30</p><p class="small" style="margin-top:10px">${T("Đơn ghi","The order said")}</p><p class="time" style="color:light-dark(#d0211a,#ff8079)">01:30</p></div>`,T("Giờ giao lệch 7 tiếng","Pickup time off by 7 hours"),T("Giờ AI điền thiếu múi giờ nên bị hiểu là giờ quốc tế.","The AI's time had no time zone, so it was read as international time."),T("So đơn với tin nhắn gốc, tìm ra nguyên nhân và bổ sung thông tin múi giờ cho AI.","Compared orders with the original messages, found the cause and added the time zone to the AI's instructions."))
++card(`<div><p class="small">${T("Khách hỏi giá","Customer asks for a price")}</p><p class="time">${T("Bảng giá cũ","Old price list")}</p><p class="small" style="margin-top:10px">${T("Trong khi menu đã đổi","While the menu had already changed")}</p></div>`,T("Trợ lý báo giá cũ cho khách","The assistant quoted an old price"),T("Nó tra trúng bảng giá cũ lấy từ website.","It was looking up an outdated price list taken from the website."),T("Lập bảng giá mới theo đúng menu hiện tại cho trợ lý tra. Khi menu đổi vẫn phải cập nhật tay.","Built a new price source from the current menu. It still needs a manual update when the menu changes."))
++card(`<div><p class="small">${T("Trợ lý báo","The assistant said")}</p><p class="time" style="color:light-dark(#d0211a,#ff8079)">346.000đ</p><p class="small" style="margin-top:10px">${T("Đúng ra là","It should be")}</p><p class="time">200.000đ</p></div>`,T("Cộng trùng một ổ bánh","It counted one loaf twice"),T("Khách gọi thêm bánh, nó cộng món mới vào tổng đã có sẵn món đó.","When the customer added a loaf, it added the price to a total that already included it."),T("Đóng vai khách hỏi lại thì nó sửa đúng. Lời dặn yêu cầu liệt kê từng món mỗi lần báo tổng.","I questioned it as a customer and it corrected itself. Its instructions require listing every item each time it quotes a total."));};
+function openCase(k){const c=caseOf(k),m=en()?{...META[k],...META_EN[k]}:META[k],b=BRIEF[k]&&BRIEF[k][LANG],D=id("dlg");if(!c)return;
+const vis=c.visual==="steel"?steel():c.visual==="kanban"?kan():c.visual==="bakery"?`<video controls muted playsinline preload="metadata" poster="demo-video/tro-ly-ai-poster.jpg" style="width:100%;border-radius:12px"><source src="demo-video/tro-ly-ai-tiem-banh.mp4" type="video/mp4"></video><p class="small mute" style="margin:8px 0 20px">${T("Mình thử trợ lý AI trong vai khách, đơn sang bếp, rồi đến phần cài đặt. Thông tin của tiệm đã được che.","My test of the AI assistant as a customer, the order reaching the kitchen, then the setup. The shop's details are masked.")}</p><img src="img/demo-bakery.png" alt="${T("Bảng đơn theo hạn cần bánh","Due-time order board")}" style="width:100%;border-radius:12px"><p class="small mute" style="margin-top:8px">${T("Tiện ích với dữ liệu mẫu, tên tiệm đã đổi.","The extension with sample data; shop names changed.")}</p>`:"";
+D.innerHTML=`<div class="dh ${COL[k]}"><button id="x">${T("Đóng","Close")}</button><p style="font-weight:600;padding-top:10px">${en()?INDUSTRIES_EN[k]:INDUSTRIES[k].name}${m.role?" · "+T("Vai trò: ","Role: ")+(en()?ROLE_EN[m.role]:ROLE[m.role][1]):""}</p><h2 id="dt">${T(...SHORT[k])}</h2></div><div class="db">
+${b?`<div class="br">${[T("Vấn đề","Problem"),T("Việc mình làm","What I did"),T("Kết quả","Result")].map((h,i)=>`<div><h3>${h}</h3><p>${b[i]}</p></div>`).join("")}</div>`:""}
+${sec(T("Minh họa","Illustration"),vis)}${sec(T("Bối cảnh","Context"),`<p>${c.ctx}</p><p style="margin-top:8px">${c.problem}</p>`)}${sec(T("Điều mình nhận ra","What I noticed"),ul(c.spot))}${sec(T("Giải pháp","Solution"),ul(c.did))}${k==="fnb"?`<div class="sec" id="ait"><h3>${T("Kiểm tra AI trước khi tin nó","I test AI before I trust it")}</h3><p>${T("Bốn lỗi mình bắt được khi cho AI ghi đơn và trả lời khách.","Four failures I caught while the AI recorded orders and replied to customers.")}</p><div class="tests">${aiTests()}</div></div>`:""}${c.fails?sec(T("Chỗ mình làm sai hoặc chưa chắc","Where I got it wrong or am unsure"),ul(c.fails)):""}
+${sec(T("Bàn giao và kết quả","Deliverables and result"),(c.outs?ul(c.outs):"")+(c.result?`<p>${c.result}</p>`:"")+(c.outcome&&META[k].deep?`<p><b>${T("Khách đã đưa vào dùng.","The client has put it into use.")}</b></p>`:""))}
+${sec(T("Bài học","Lessons"),c.lessons?ul(c.lessons):`<p>${c.lesson}</p>`)}${m.dom?sec(T("Điều mình biết về ngành","What I know about the industry"),`<p>${m.dom}</p>`):""}
+${c.tech&&c.tech.length?`<details><summary>${T("Chi tiết kỹ thuật","Technical details")}</summary><div class="sec" style="border:0">${ul(c.tech)}</div></details>`:""}</div>`;
+id("x").onclick=()=>D.close();if(!D.open)D.showModal();D.scrollTop=0}
+id("dlg").onclick=e=>{if(e.target===id("dlg"))id("dlg").close()};
+id("dlg").onclose=()=>{try{history.replaceState(null,"","#")}catch(e){}};
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#cs-"]');if(a){e.preventDefault();const k=a.getAttribute("href").slice(4);try{history.replaceState(null,"","#cs-"+k)}catch(x){}openCase(k)}});
+const fromHash=()=>{if(location.hash.startsWith("#cs-")&&META[location.hash.slice(4)])openCase(location.hash.slice(4))};addEventListener("hashchange",fromHash);
+
+/* the rest */
+function rest(){
+id("steps").innerHTML=(en()?["Analyze|Read documents first, find where sources disagree, ask in priority order","Design|Map each step: who does it, by when, what is handed over","Build|Configure, connect systems, automate, prevent duplicates","Test|Separate what is verified from what is not","Improve|Train, collect feedback, adjust"]:["Phân tích|Đọc tài liệu trước, tìm chỗ các nguồn lệch nhau, hỏi theo thứ tự ưu tiên","Thiết kế|Vẽ từng bước: ai làm, hạn nào, bàn giao gì","Xây|Cấu hình, nối hệ thống, tự động hóa, chống tạo trùng","Thử|Tách rõ phần đã kiểm chứng và phần chưa kiểm","Cải thiện|Đào tạo, thu phản hồi, chỉnh lại"]).map((x,i)=>{const [a,b]=x.split("|");return `<li style="--c:${["#0a53e0","#d0211a","#ffb400","#007a45","#0a53e0"][i]}"><h3>${a}</h3><p style="font-size:15px">${b}</p></li>`}).join("");
+/* shipment workflow */
+{const X=(x,y,w,h,a,b,c="#fff",f="#111")=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${c}"/><text x="${x+w/2}" y="${y+h/2+(b?-4:5)}" text-anchor="middle" font-size="15" font-weight="600" fill="${f}">${a}${b?`<tspan x="${x+w/2}" dy="19">${b}</tspan>`:""}</text>`,
+E=(x,s)=>`<circle cx="${x}" cy="150" r="27" fill="none" stroke="#fff" stroke-width="2.5"/><text x="${x}" y="155" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">${s}</text>`,
+P=(q,c="#fff")=>`<path d="${q}" fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ah${c==="#fff"?"":"r"})"/>`,
+L=(x,y,s,c="#fff",m="middle")=>`<text x="${x}" y="${y}" text-anchor="${m}" font-size="14" font-weight="600" fill="${c}">${s}</text>`,
+H=(i,c)=>`<marker id="${i}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`;
+id("wf").innerHTML=`<svg viewBox="0 0 1200 290" role="img" aria-label="${T("Đặt tàu, đóng hàng và hải quan, theo dõi tàu, trễ quá 3 ngày thì báo Sales, duyệt chứng từ, gửi kế toán","Book the vessel, pack and clear customs, track the vessel, alert Sales if over 3 days late, approve documents, send to accounting")}"><defs>${H("ah","#fff")}${H("ahr","#ff8a82")}</defs>
+${P("M57 150H86")}${P("M226 150H256")}${P("M396 150H426")}${P("M566 150H596")}${P("M736 150H800")}${P("M940 150H970")}${P("M1110 150H1142")}
+${P("M666 184V244H696")}${P("M836 244H870V186")}${P("M870 116V56H496V114","#ff8a82")}
+${E(30,T("Đầu","Start"))}${X(88,116,138,68,T("Đặt tàu","Book the"),T("","vessel"))}${X(258,116,138,68,T("Đóng hàng","Pack and"),T("và hải quan","clear customs"))}${X(428,116,138,68,T("Tàu chạy,","Vessel sails,"),T("theo dõi hàng","track cargo"))}${X(598,116,138,68,T("Tàu trễ","Over 3 days"),T("quá 3 ngày?","late?"),"#ffb400")}${X(802,116,138,68,T("Duyệt","Approve"),T("bộ chứng từ","documents"))}${X(972,116,138,68,T("Gửi chứng từ","Send to"),T("cho kế toán","accounting"))}${E(1171,T("Cuối","End"))}
+${X(698,216,138,56,T("Tự báo","Alert Sales"),T("cho Sales","automatically"),"#ffb400")}
+${L(766,132,T("Không","No"))}${L(654,216,T("Có","Yes"),"#fff","end")}${L(683,46,T("Từ chối: quay lại theo dõi","Rejected: back to tracking"),"#ff8a82")}</svg>`}id("mirror").innerHTML=(en()?MIRROR_EN:MIRROR).map(x=>`<p style="margin:14px 0;max-width:75ch"><b>${x[0]}.</b> ${x[1]}<br>${x[2]}</p>`).join("");
+id("tl").innerHTML=[["07/2026 – "+T("nay","now"),"Base.vn, Customer Success",T("Triển khai quy trình và quản lý công việc cho khách hàng ở nhiều ngành.","Implementing workflows and task management for clients across industries.")],["2024 – 06/2026","SunUni Academy, Teacher Management Officer",T("Lên Level 2 sau 5 tháng (thông thường 9 tháng). Dẫn nhóm tester.","Promoted to Level 2 in 5 months (standard is 9). Led the tester team.")],["2024","ICTS Custom Software",T("Thực tập phát triển kinh doanh, 2 tháng.","Business Development Intern, 2 months.")],["2020 – 2024","NEU, Business Analytics",T("Cử nhân Quản trị kinh doanh, chương trình liên kết với California State University San Bernardino. GPA 3.55/4.0, IELTS 7.5.","Bachelor of Business Administration, joint program with California State University San Bernardino. GPA 3.55/4.0, IELTS 7.5.")],["2023",T("Giải Nhì nghiên cứu khoa học sinh viên NEU","Second Prize, NEU Student Scientific Research Award"),T("Khảo sát 359 người, hồi quy SPSS về cảm nhận an toàn khi dùng ví điện tử. Mình cũng từng quản lý hơn 75 cộng tác viên ở hoạt động ngoại khóa GYC.","359-respondent study with SPSS regression on perceived safety of e-wallets. I also managed 75+ collaborators in an extracurricular activity (GYC).")]].map(r=>`<div><b>${r[0]}</b><div><h3>${r[1]}</h3><p>${r[2]}</p></div></div>`).join("")}
+function render(){document.documentElement.lang=LANG;document.title=T("Vũ Thúy Quỳnh · Portfolio","Vu Thuy Quynh · Portfolio");
+document.querySelectorAll("[data-vi]").forEach(e=>{e._en??=e.innerHTML;e.innerHTML=en()?e._en:e.dataset.vi});
+id("lang").textContent=en()?"VI":"EN";id("lang").setAttribute("aria-label",en()?"Đổi sang tiếng Việt":"Switch to English");cards();rest()}
+id("lang").onclick=()=>{LANG=en()?"vi":"en";try{localStorage.setItem("lang",LANG)}catch(e){}render()};
+/* /#ai opens the bakery case at the AI testing part */
+const showAI=()=>{if(location.hash==="#ai"){openCase("fnb");id("ait").scrollIntoView({behavior:"instant"})}};
+render();fromHash();showAI();addEventListener("hashchange",showAI);
 }
-const CS=()=>LANG==="en"?CASES.map((c,i)=>({...c,...CASES_EN[i]})):CASES;
-const MT=k=>LANG==="en"?{...META[k],...META_EN[k]}:META[k];
-const IN=k=>LANG==="en"?INDUSTRIES_EN[k]:INDUSTRIES[k].name;
-const RL=r=>r?[ROLE[r][0],LANG==="en"?ROLE_EN[r]:ROLE[r][1]]:null;
-const six=rows=>`<div class="sixr">${rows.map(([h,b])=>`<div><h5>${h}</h5><div>${b}</div></div>`).join("")}</div>`;
-const row=(h,b)=>`<div class="rw"><h4>${h}</h4><div>${b}</div></div>`;
-const driveLink=(c,k)=>(LINKS["drive"+k]||LINKS.drive)?`<a class="lnk" href="${LINKS["drive"+k]||LINKS.drive}">${T("Xem tài liệu →","View documents →")}</a>`:todo(c);
-const SV={
- ship:`<svg viewBox="0 0 640 250" role="img" aria-label="Shipment dashboard illustration"><rect width="640" height="250" rx="16" fill="#fbfaf1"/><rect width="640" height="34" rx="16" fill="#d8dcc8"/><circle cx="20" cy="17" r="5" fill="#7d8f7a"/><circle cx="38" cy="17" r="5" fill="#7d8f7a"/><circle cx="56" cy="17" r="5" fill="#7d8f7a"/>
- <rect x="16" y="48" width="86" height="186" rx="10" fill="#e3e6d8"/><g fill="#9aab94"><rect x="28" y="62" width="60" height="6" rx="3"/><rect x="28" y="84" width="60" height="6" rx="3"/><rect x="28" y="106" width="60" height="6" rx="3"/><rect x="28" y="128" width="60" height="6" rx="3"/></g>
- ${[["Revenue",118],["Cost",260],["Margin",402]].map(([l,x])=>`<rect x="${x}" y="48" width="130" height="50" rx="10" fill="#d8dcc8"/><text x="${x+12}" y="68" font-size="12" fill="#33402f" font-family="sans-serif">${l}</text><rect x="${x+12}" y="76" width="44" height="9" rx="4.5" fill="#1a5a3a"/>`).join("")}
- ${[118,260,402].map((x,i)=>`<rect x="${x}" y="108" width="130" height="126" rx="10" fill="#e9ebdd"/>${[0,1].map(j=>`<rect x="${x+8}" y="${116+j*58}" width="114" height="50" rx="8" fill="#fff"/><rect x="${x+16}" y="${124+j*58}" width="70" height="5" rx="2.5" fill="#8a9b86"/><rect x="${x+16}" y="${136+j*58}" width="96" height="4" rx="2" fill="#c3c9b0"/><rect x="${x+16}" y="${148+j*58}" width="26" height="8" rx="4" fill="${i===1&&j===0?"#c05050":"#1f8a52"}"/>`).join("")}`).join("")}
- <rect x="548" y="48" width="76" height="186" rx="10" fill="#e3e6d8"/><circle cx="586" cy="110" r="26" fill="none" stroke="#1f8a52" stroke-width="12" stroke-dasharray="110 54"/><circle cx="586" cy="110" r="26" fill="none" stroke="#b08a2e" stroke-width="12" stroke-dasharray="40 124" stroke-dashoffset="-110"/></svg>`,
- mig:`<svg viewBox="0 0 320 170" role="img" aria-label="Old workflows converted to new ones"><g fill="#d8dcc8" stroke="#aab39c" stroke-width="2">${[0,1,2].map(r=>[0,1].map(c=>`<rect x="${20+c*62}" y="${18+r*48}" width="50" height="38" rx="9"/>`).join("")).join("")}</g><path d="M150 85 H206 M196 74 L208 85 L196 96" stroke="#1f8a52" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>${[0,1,2].map(r=>`<rect x="222" y="${22+r*46}" width="82" height="34" rx="9" fill="#0f3d28"/><rect x="238" y="${37+r*46}" width="50" height="5" rx="2.5" fill="#b8f0cf"/>`).join("")}</svg>`,
- pay:`<svg viewBox="0 0 320 170" role="img" aria-label="Report on a phone"><rect x="108" y="6" width="104" height="160" rx="16" fill="#0f3d28"/><rect x="116" y="16" width="88" height="140" rx="9" fill="#fbfaf1"/>${[0,1,2].map(i=>`<rect x="124" y="${26+i*40}" width="72" height="32" rx="7" fill="#d8dcc8"/><rect x="130" y="${32+i*40}" width="30" height="4" rx="2" fill="#7d8f7a"/><rect x="130" y="${42+i*40}" width="56" height="7" rx="3.5" fill="#1f8a52"/>`).join("")}</svg>`
-};
-function kanban(){
- const cols=LANG==="en"?KB_EN.cols:["Concept (mặt bằng, ý tưởng)","Thiết kế 3D","Triển khai hồ sơ","Báo giá & hợp đồng thi công","Thi công thô","Thi công đồ gỗ","Nghiệm thu – bàn giao"];
- const pre=LANG==="en"?"House ":"Nhà ";
- const data=[["A","B"],["C","D"],["E"],["F"],["G"],["H","I","J"],[]];
- return `<div class="kb">${cols.map((h,i)=>`<div class="kc"><h5>${h}</h5>${data[i].map((c,j)=>`<div class="kd${i===4&&j===0?" late":""}"><b>${pre}${c}</b><span>${i===4&&j===0?T("Quá hạn 2 ngày",KB_EN.late):T("Hạn: còn thời gian",KB_EN.ok)}</span></div>`).join("")}</div>`).join("")}</div><p style="font-size:12px;color:var(--mut);margin-top:8px">${T("Hình minh họa: mỗi công trình là một thẻ, kéo sang cột kế khi xong giai đoạn; thẻ quá hạn báo đỏ.",KB_EN.note)}</p>`;
-}
-const GROUPS={op:["Vận hành","Operations","#0f3d28"],impl:["Triển khai","Implementation","#3b78b5"],tool:["Công cụ","Tools","#b08a2e"]};
-let curG="all";
-
-function renderStatic(){
- document.documentElement.lang=LANG;
- document.querySelectorAll("[data-en]").forEach(el=>{
-  if(el.dataset.vi===undefined)el.dataset.vi=el.innerHTML;
-  el.innerHTML=LANG==="en"?el.dataset.en:el.dataset.vi;
- });
- $("#langbtn").innerHTML=`<span class="${LANG==="vi"?"on":""}">VI</span><span class="${LANG==="en"?"on":""}">EN</span>`;
- document.title=T("Vũ Thúy Quỳnh · Portfolio","Vu Thuy Quynh · Portfolio");
-}
-
-function renderAll(){renderStatic();renderTop();renderArch();renderRest()}
-function renderTop(){
- /* KPI */
- $("#kpis").innerHTML=[
-  ["89%",T("ít công sức hơn cho bảng lương hằng tháng","less effort on monthly payroll"),T("18 người-ngày → 2 người-ngày","18 person-days → 2 person-days")],
-  ["~70",T("tester trong nhóm mình dựng và dẫn","testers in the team I built and led"),T("sau hơn 30 buổi đào tạo","after 30+ training sessions")],
-  ["12",T("dự án khách hàng mình dẫn","customer projects I led"),T("và hỗ trợ thêm 5 dự án khác","plus 5 more supported")],
-  ["10",T("quy trình chuyển bằng công cụ tự xây","workflows migrated with a tool I built"),T("thay vì dựng tay từng cái","instead of building each by hand")]
- ].map(([v,l,s])=>`<div><b>${v}</b><span>${l}</span><small>${s}</small></div>`).join("");
-
- /* Featured */
- $("#feat").innerHTML=`
-<article class="bc sg w">
-  <div class="k">01 · Strategy & Operations</div>
-  <div class="pt">
-   <div>
-    <h3>Redesigning the Placement Test Operation</h3>
-    <div class="pst"><div><b>~70</b><span>${T("tester đang hoạt động","active testers")}</span></div><div><b>30+</b><span>${T("buổi đào tạo","training sessions")}</span></div><div><b>~67%</b><span>${T("công suất slot chưa dùng","unused slot capacity")}</span></div></div>
-    <p>${T("Mình nhận một vận hành chưa có quy trình chuẩn, dựng theo dõi tập trung, viết tài liệu đào tạo, rồi dùng dữ liệu để chỉ ra vì sao mô hình ca cố định lãng phí tiền chờ.","I took over an operation with no standard workflow, set up central tracking, wrote training material, then used the data to show why the fixed-shift model wasted paid standby time.")}</p>
-   </div>
-   <div>
-    <p style="font-weight:700;color:var(--ink);font-size:14px">${T("Vấn đề: công suất đã trả tiền so với nhu cầu thực","The problem: paid capacity vs. actual demand")}</p>
-    <div class="bar"><div class="u">513</div><div class="f">${T("1.055","1,055")}</div></div>
-    <div class="barl"><span>${T("Bài test hoàn thành","Completed tests")}</span><span>${T("Slot tiềm năng chưa dùng","Unused potential slots")}</span></div>
-    <div class="ab2"><div class="bf"><small>${T("Trước","Before")}</small><h4>${T("Ca cố định 4 giờ","4-hour shifts")}</h4>${T("Trả tiền chờ cố định<br>Lịch cứng","Fixed standby pay<br>Rigid availability")}</div><div class="af"><small>${T("Sau","After")}</small><h4>${T("Slot 30 phút","30-minute slots")}</h4>${T("Trả theo bài test hoàn thành<br>Lịch linh hoạt","Pay per completed test<br>Flexible availability")}</div></div>
-    <p style="font-size:12px;color:var(--mut);margin-top:8px">${T("513 / 1.568 slot là số liệu công suất trước cải tiến từ bản đề xuất tối ưu chi phí của mình, không phải mức tiết kiệm thực tế sau cải tiến. ","513 of 1,568 slots is pre-improvement capacity from my cost-optimization proposal, not actual savings after the change. ")}</p>
-   </div>
-  </div>
-  <details class="more"><summary>${T("Xem chi tiết","See details")}</summary>${six([
-   [T("Vấn đề","Problem"),T("Lịch cố định, tester chờ không có việc. Dữ liệu cho thấy khoảng 70% thời gian chờ được trả tiền là chờ lịch hẹn, thu nhập hiệu dụng của tester chỉ khoảng 20% mức giảng dạy, và đăng ký ca giảm khoảng 30% trong tuần sau khi nhận phiếu lương.","Fixed schedules left testers idle. Data showed about 70% of paid standby time was spent waiting for bookings, testers' effective hourly earnings were only about 20% of their teaching rate, and shift sign-ups dropped about 30% in the week after payslips.")],
-   [T("Mình làm","What I did"),T("Dẫn tái cấu trúc 2 giai đoạn, từ lịch cố định sang slot 30 phút, trả theo bài test hoàn thành cộng thưởng chuyển đổi. Là trưởng nhóm tester, viết tài liệu đào tạo và hướng dẫn vào việc để mọi người làm đồng đều.","Led a 2-phase restructuring from fixed shifts to 30-minute slots, paid per completed test plus conversion bonuses. As tester team lead, I wrote training and onboarding material so everyone worked consistently.")],
-   [T("Kết quả","Result"),T("Hết chi phí chờ cố định; nhóm tester hoạt động khoảng 70 người. ","Fixed standby cost eliminated; active tester pool of about 70. ")],
-   [T("Minh chứng","Evidence"),driveLink(T("gắn link thư mục minh chứng (nhớ xóa tài khoản, mật khẩu trong tài liệu)","add evidence folder link (remove accounts and passwords from documents first)"),"Placement")]
-  ])}</details>
-</article>
-<article class="bc">
-  <div class="k">02 · Process Automation</div>
-  <div class="ba"><div class="b"><small>${T("Trước","Before")}</small>${T("18 ngày công","18 person-days")}</div><i>→</i><div class="a"><small>${T("Sau","After")}</small>${T("2 ngày công","2 person-days")}</div></div>
-  <h3>${T("Tự động hóa bảng lương giáo viên hằng tháng","Automating monthly teacher payroll")}</h3>
-  <p>${T("Trước đây 3 người mất 6 ngày để nhập giờ tay và đếm bản ghi lớp. Mình viết tự động hóa trên bảng tính, giờ một người làm trong 2 ngày, đã gồm vòng giáo viên xác nhận bảng giờ.","Before, 3 people spent 6 days entering hours by hand and counting class recordings. I wrote spreadsheet automation; now one person does it in 2 days, including the teachers' timesheet confirmation round.")}</p>
-  <details class="more"><summary>${T("Xem chi tiết","See details")}</summary>${six([
-   [T("Vấn đề","Problem"),T("Xếp lớp và tính lương hằng tháng làm tay, chậm, dễ sai.","Class scheduling and monthly payroll were manual, slow and error-prone.")],
-   [T("Mình làm","What I did"),T("Dựng lại việc xếp lớp thành hệ thống theo mã đơn (Order-ID) và viết tự động hóa bảng tính cho phần lương.","Rebuilt scheduling into an Order-ID tracking system and wrote spreadsheet automation for payroll.")],
-   [T("Kết quả","Result"),T("6 ngày × 3 người (khoảng 18 người-ngày) xuống 2 ngày × 1 người: ít khoảng 89% công sức, thời gian chờ ngắn đi hai phần ba.","6 days × 3 people (about 18 person-days) down to 2 days × 1 person: about 89% less effort and a two-thirds shorter lead time.")],
-   [T("Quy mô","Scale"),T("Khoảng 160 giáo viên mỗi tháng.","About 160 teachers per month.")],
-   [T("Minh chứng","Evidence"),driveLink(T("gắn link minh chứng","add evidence link"),"Payroll")]
-  ])}</details>
-</article>
-<article class="bc">
-  <div class="k">03 · Digital Transformation</div>
-  <div class="ba"><div class="b"><small>${T("Trước","Before")}</small>${T("27 khối","27 blocks")}</div><i>→</i><div class="a"><small>${T("Sau","After")}</small>${T("14 khối","14 blocks")}</div></div>
-  <h3>${T("Gỡ chỗ đứt giữa hai phần mềm ở công ty sản xuất và xuất khẩu","Closing the gap between two tools at a manufacturing and export company")}</h3>
-  <p>${T("Bán hàng và xử lý đơn nằm ở hai phần mềm tách rời nên phải nhập lại hai lần. Mình gom về một nền tảng, rút quy trình duyệt mẫu từ 27 xuống 14 khối và xử lý đơn từ 26 xuống 13, rồi tự viết công cụ chuyển 10 quy trình.","Sales and order handling lived in two separate tools, so data was entered twice. I moved them onto one platform, cut the sample-approval flow from 27 to 14 blocks and order handling from 26 to 13, then built a tool to migrate 10 workflows.")}</p>
-  <p><a class="lnk" href="#cs-xnk">${T("Đọc case đầy đủ →","Read the full case →")}</a></p>
-</article>
-<article class="bc dk w" id="demo">
-  <span class="tg">${T("Dựng cùng Claude · dữ liệu giả","Built with Claude · fake data")}</span>
-  <div class="k">04 · Builder's Mindset</div>
-  <div class="vgrid">
-    <div><video controls preload="metadata" playsinline poster="demo-video/poster.jpg"><source src="demo-video/demo-theo-doi-chuyen-tau.mp4" type="video/mp4">${T("Trình duyệt không phát được video.","Your browser cannot play this video.")} <a href="demo-video/demo-theo-doi-chuyen-tau.mp4" style="color:#b8f0cf">${T("Tải video","Download video")}</a>.</video></div>
-    <div style="display:flex;flex-direction:column;gap:10px">
-      <h3>${T("Theo dõi chuyến tàu xuất khẩu trên một màn hình","Tracking export shipments on one screen")}</h3>
-      <p>${T("Mình tự dựng lại một ý tưởng nghiệp vụ: quy trình 9 bước trên Base BPM và một tiện ích Chrome để xem, sửa phiếu và tự tạo báo cáo ngay trên bảng điều khiển. Dữ liệu trong video là giả, không dùng mã hay dữ liệu của công ty nào.","I rebuilt a business idea on my own: a 9-step workflow on Base BPM and a Chrome extension to view, edit tickets and build reports right on a dashboard. All data in the video is fake; no company's code or data is used.")}</p>
-      <div class="stp"><div><b>9</b>${T("bước quy trình","workflow steps")}</div><div><b>4</b>${T("màn hình","screens")}</div><div><b>${T("2 nơi","2 places")}</b>${T("sửa ở bảng, phiếu đổi theo","edit on the board, ticket follows")}</div></div>
-    </div>
-  </div>
-  <details class="more"><summary>${T("Xem chi tiết","See details")}</summary>${six([
-   [T("Bài toán","Problem"),T("Nhiều chuyến tàu chạy cùng lúc, thông tin nằm ở nhiều người. Khó trả lời: chuyến nào trễ, phiếu nào chờ duyệt, tháng này doanh thu và lãi gộp ước tính bao nhiêu.","Many shipments run at once and information sits with many people. Hard to answer: which trip is late, which ticket awaits approval, what revenue and gross profit are this month.")],
-   [T("Mình chọn","Design choices"),T("Việc nhỏ (nhập ngày, số) sửa ngay trên thẻ, việc nặng mở sang BPM. Chuyển bước phải bấm 2 lần để khỏi nhầm. Đơn bên mua tự đặt tàu vẫn theo dõi như bình thường. Báo cáo để người dùng tự ghép thay vì làm sẵn hàng chục biểu đồ.","Small edits (dates, numbers) happen right on the card, heavy work opens in BPM. Moving a step takes two clicks to avoid mistakes. Orders where the buyer books the ship are tracked normally. Reports are user-built instead of dozens of fixed charts.")],
-   [T("Giới hạn","Limits"),T("Là bản demo: gọi các đường dẫn nội bộ của BPM nên có thể ngừng chạy khi BPM đổi, chưa có kiểm thử tự động.","It is a demo: it calls BPM's internal endpoints so it may break when BPM changes, and has no automated tests.")],
-   [T("Xem thêm","More"),`<img src="img/demo-flow.jpg" alt="${T("Sơ đồ quy trình 9 bước","9-step workflow diagram")}" loading="lazy" style="width:100%;border-radius:12px;margin:4px 0"><a class="lnk" style="color:#b8f0cf" href="demo-extension/README.md">${T("Mô tả đầy đủ và cách cài →","Full description and install →")}</a>`]
-  ])}</details>
-</article>`;
-
- /* Lab */
- $("#labv").innerHTML=`
-<div class="vc fg"><div class="k">Flagship project</div><img src="demo-video/poster.jpg" alt="Shipment tracking dashboard with sample data" style="width:100%;height:auto;display:block;border-radius:12px"><h3>Shipment Tracking Extension</h3><p>Workflow management · Interactive dashboard · Custom reporting. ${T("Bảng điều khiển trên Chrome để xem, sửa phiếu và tự tạo báo cáo, dữ liệu giả.","A Chrome dashboard to view and edit tickets and build reports; fake data.")}</p><p><a class="lnk" style="color:#b8f0cf" href="#demo">${T("Xem video demo →","Watch the demo →")}</a> <a class="lnk" style="color:#b8f0cf;margin-left:14px" href="demo-extension/README.md">${T("Tài liệu kỹ thuật →","Technical docs →")}</a></p></div>
-<div class="vc"><div class="k">Automation</div>${SV.mig}<h3>Workflow Migration Tool</h3><p>${T("Đọc quy trình cũ, dựng quy trình mới tự động. 10 quy trình đã đi qua công cụ này thay vì dựng tay.","Reads an old workflow and builds the new one automatically. 10 workflows went through it instead of being built by hand.")}</p></div>
-<div class="vc"><div class="k">User-centric solution</div>${SV.pay}<h3>Advance Payment Report</h3><p>${T("Báo cáo tạm ứng và hoàn ứng bằng Google Apps Script, làm cho chỉ huy trưởng ở công trường vì công cụ có sẵn họ không dùng được.","An advance and reimbursement report in Google Apps Script, built for site managers because the available tool did not work for them.")}</p></div>`;
- const LAB=[
-  [T("Công cụ tìm lỗi tự động hóa","Automation debugger"),T("Tìm nguyên nhân khi hệ thống báo thành công nhưng dữ liệu không đổi.","Finds the cause when the system reports success but the data does not change.")],
-  [T("Công cụ đổi file khách sang file nhập","Client file converter"),T("Excel của khách thành file nhập hệ thống, có kiểm tra thứ tự việc.","Turns the client's Excel into an import file, with task-order checks.")],
-  [T("Trang hướng dẫn sử dụng một file","Single-file user guide"),T("Ảnh khoanh nút, video máy tính và điện thoại, ô tìm kiếm; gửi khách là xem được ngay.","Circled-button screenshots, desktop and phone videos, search; send it and the client can use it right away.")],
-  [T("Bộ chuẩn bị và tổng kết buổi khảo sát","Discovery prep and recap kit"),T("Đi họp với giả thuyết sẵn, ra về với bản tổng kết có người, việc, hạn.","Walk in with hypotheses ready, leave with a recap listing owner, task and deadline.")],
-  [T("Biểu mẫu thu đánh giá sau đào tạo","Post-training feedback form"),T("Trang web nhỏ thu phản hồi của người học.","A small web page collecting learner feedback.")]
- ];
- $("#labg").innerHTML=LAB.map(([t,d])=>`<div><b>${t}</b>${d}</div>`).join("");
-
- /* Cases */
- const CL=CS();
- $("#cases").innerHTML=CL.filter(c=>META[c.ind].deep).map(c=>{
-  const I=INDUSTRIES[c.ind],m=MT(c.ind),r=RL(META[c.ind].role);
-  const pv=c.spot[0].replace(/<[^>]+>/g,"");
-  return `<details class="cs" id="cs-${c.ind}" style="--c:${I.color}">
- <summary><div><div class="bd">${IN(c.ind)}</div><h3>${c.title}</h3>
- <div class="chips">${c.chips.map(x=>`<span>${x}</span>`).join("")}</div></div><span class="tg2">${T("Xem case","View case")}</span>
- <div class="bf">${[[T("Vấn đề","Problem"),0],[T("Việc mình làm","What I did"),1],[T("Kết quả","Result"),2]].map(([k,i])=>`<div><small>${k}</small><p>${BRIEF[c.ind][LANG==="en"?"en":"vi"][i]}</p></div>`).join("")}</div></summary>
- ${row(T("Phần mình làm","My part"),r?`<span class="role ${r[0]}">${r[1]}</span>`:todo(T("bạn xác nhận: trực tiếp / phối hợp / team làm","to confirm: led / collaborated / team did")))}
- ${row(T("Bối cảnh","Context"),`<p>${c.ctx}</p>`)}
- ${row(T("Vấn đề","Problem"),`<p>${c.problem}</p>`)}
- ${c.quote?row(T("Lời khách","Client quote"),`<p>${c.quote[0]}</p><p style="font-size:12px;color:var(--mut)">${c.quote[1]}</p>`):""}
- ${row(T("Điều mình nhận ra","What I noticed"),`<ul>${c.spot.map(x=>`<li>${x}</li>`).join("")}</ul>`)}
- ${row(T("Giải pháp","Solution"),`<ul>${c.did.map(x=>`<li>${x}</li>`).join("")}</ul>`)}
- ${c.fails?row(T("Chỗ mình làm sai hoặc chưa chắc","Where I got it wrong or am unsure"),`<ul>${c.fails.map(x=>`<li>${x}</li>`).join("")}</ul>`):""}
- ${c.visual==="steel"?row(T("Minh họa","Illustration"),steelFlow()):""}
- ${c.visual==="bakery"?row(T("Minh họa","Illustration"),`<img src="img/demo-bakery.png" alt="${T("Bảng đơn theo hạn cần bánh","Due-time order board")}" style="width:100%;height:auto;border-radius:14px;border:1px solid var(--line)"><p style="font-size:12px;color:var(--mut)">${T("Ảnh chụp tiện ích với dữ liệu mẫu, tên tiệm đã đổi.","The extension shown with sample data; shop names changed.")}</p>`):""}
- ${c.visual==="kanban"?row(T("Minh họa","Illustration"),kanban()):""}
- ${row(T("Bàn giao & kết quả","Deliverables & result"),`${c.outs?`<ul>${c.outs.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}${c.result?`<p>${c.result}</p>`:""}${c.outcome?`<p><b>${T("Kết quả:","Outcome:")}</b> ${T("Khách đã đưa vào dùng.","The client has put it into use.")}</p>`:""}`)}
- ${row(T("Bài học","Lessons"),c.lessons?`<ul>${c.lessons.map(x=>`<li>${x}</li>`).join("")}</ul>`:`<p>${c.lesson}</p>`)}
- ${c.tech&&c.tech.length?`<details class="tech"><summary>${T("Chi tiết kỹ thuật (dành cho người cùng nghề)","Technical details (for practitioners)")}</summary><ul>${c.tech.map(x=>`<li>${x}</li>`).join("")}</ul></details>`:""}
- </details>`}).join("");
- $("#oth").innerHTML=CL.filter(c=>!META[c.ind].deep).map(c=>{const I=INDUSTRIES[c.ind],m=MT(c.ind),r=RL(META[c.ind].role);
-  return `<div class="lc" style="background:var(--paper)"><div class="cat" style="font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:${I.color}">${IN(c.ind)}</div><h3>${m.short}</h3><p>${c.problem}</p><p style="font-size:12.5px"><b>${T("Mảng:","Area:")}</b> ${m.mods}${r?` · <span class="role ${r[0]}">${r[1]}</span>`:""}</p>${m.dom?`<p style="font-size:12.5px;border-top:1px dashed var(--line);padding-top:8px"><b>${T("Điều mình biết về ngành:","What I know about the industry:")}</b> ${m.dom}</p>`:""}</div>`}).join("");
-
-}
-function renderArch(){
- const ARCH=[
-  {g:"op",name:"Placement Test Transformation",sub:T("SunUni Academy · nhóm khoảng 70 tester","SunUni Academy · team of ~70 testers"),role:1,mods:T("Thiết kế vận hành, tối ưu chi phí","Operations design, cost optimization"),to:"#noi-bat"},
-  {g:"op",name:T("Xếp lớp và tự động hóa bảng lương","Class assignment and payroll automation"),sub:T("SunUni Academy · 89% ít công sức hơn","SunUni Academy · 89% less effort"),role:1,mods:T("Hệ thống Order-ID, bảng tính tự động","Order-ID system, spreadsheet automation"),to:LINKS.driveClass||"#noi-bat"},
-  ...CASES.map(c=>{const m=MT(c.ind);return {g:"impl",name:m.short,sub:`${IN(c.ind)}${m.scale?" · "+m.scale:""}`,role:META[c.ind].role,mods:m.mods,to:META[c.ind].deep?"#cs-"+c.ind:"#oth"}}),
-  {g:"tool",name:T("Theo dõi chuyến tàu (tiện ích Chrome)","Shipment tracking (Chrome extension)"),sub:T("Tự dựng · dữ liệu giả","Self-built · fake data"),role:1,mods:T("Quy trình 9 bước, bảng điều khiển, báo cáo tự tạo","9-step workflow, dashboard, user-built reports"),to:"#demo"},
-  {g:"tool",name:T("Công cụ chuyển quy trình sang hệ thống mới","Workflow migration tool"),sub:T("10 quy trình đã chuyển","10 workflows migrated"),role:1,mods:T("Trích xuất cấu hình, dựng tự động","Config extraction, automatic build"),to:"#lab"},
-  {g:"tool",name:T("Báo cáo tạm ứng và hoàn ứng","Advance and reimbursement report"),sub:T("Công ty xây dựng · Google Apps Script","Construction company · Google Apps Script"),role:1,mods:T("Báo cáo cho chỉ huy trưởng","Report for site managers"),to:"#oth"}
- ];
- const gi=LANG==="en"?1:0;
- const list=ARCH.filter(a=>curG==="all"||a.g===curG);
- $("#arch").innerHTML=list.map(a=>{const r=RL(a.role);return `<div class="ar" style="--c:${GROUPS[a.g][2]}"><div class="cat">${GROUPS[a.g][gi]}</div><div><h4>${a.name}</h4><p>${a.sub}</p></div><div><p style="margin:0;color:var(--soft)">${a.mods}</p></div><div class="rr">${r?`<span class="role ${r[0]}">${r[1]}</span><br>`:""}<a class="lnk" href="${a.to}"${a.to.startsWith("http")?' target="_blank" rel="noopener"':""}>${T("Xem →","View →")}</a></div></div>`}).join("");
- $("#fb").innerHTML=[["all",T("Tất cả","All"),ARCH.length],...Object.entries(GROUPS).map(([k,v])=>[k,v[gi],ARCH.filter(a=>a.g===k).length])].map(([k,l,n])=>`<button class="fbtn${k===curG?" on":""}" data-g="${k}">${l}<span>${n}</span></button>`).join("");
-
-}
-function renderRest(){
- const how=LANG==="en"
-  ?["Analyze|Read documents first, find where sources disagree, ask in priority order","Design|Map each step: who does it, by when, what is handed over","Build|Configure, connect systems, automate, prevent duplicates","Test|Separate what is verified from what is not","Improve|Train, collect feedback, adjust"]
-  :["Phân tích|Đọc tài liệu trước, tìm chỗ các nguồn lệch nhau, hỏi theo thứ tự ưu tiên","Thiết kế|Vẽ từng bước: ai làm, hạn nào, bàn giao gì","Xây|Cấu hình, nối hệ thống, tự động hóa, chống tạo trùng","Thử|Tách rõ phần đã kiểm chứng và phần chưa kiểm","Cải thiện|Đào tạo, thu phản hồi, chỉnh lại"];
- const MI=LANG==="en"?MIRROR_EN:MIRROR;
- $("#about").innerHTML=`
-<div class="w4 dk"><h5>${T("Cách mình làm việc","How I work")}</h5><h3>${T("Phân tích, thiết kế, xây, thử, cải thiện","Analyze, design, build, test, improve")}</h3><div class="how">${how.map(x=>{const [a,b]=x.split("|");return `<div><b>${a}</b>${b}</div>`}).join("")}</div></div>
-<div><h5>${T("Học vấn","Education")}</h5><h3>NEU · Business Analytics</h3><p>${T("Cử nhân Quản trị kinh doanh (Business Analytics), chương trình liên kết với California State University San Bernardino, 2020–2024, GPA 3.55/4.0. IELTS 7.5.","Bachelor of Business Administration (Business Analytics), joint program with California State University San Bernardino, 2020–2024, GPA 3.55/4.0. IELTS 7.5.")}</p></div>
-<div class="w2"><h5>${T("Kinh nghiệm","Experience")}</h5><ul class="tl"><li><b>Base.vn · 07/2026 – ${T("nay","present")}</b><br>${T("Triển khai quy trình và quản lý công việc cho khách hàng ở nhiều ngành. ","Implementing workflows and task management for clients across industries. ")}${T("Chức danh: Customer Success.","Role: Customer Success.")}</li><li><b>SunUni Academy · 2024 – 06/2026</b><br>${T("Teacher Management Officer, lên Level 2 sau 5 tháng (quy định thường là 9 tháng). Dẫn nhóm tester.","Teacher Management Officer, promoted to Level 2 in 5 months (standard is 9). Led the tester team.")}</li><li><b>ICTS Custom Software · 2024</b><br>${T("Thực tập phát triển kinh doanh, 2 tháng.","Business Development Intern, 2 months.")}</li></ul></div>
-<div class="w2"><h5>${T("Nghiên cứu","Research")}</h5><h3>${T("Giải Nhì nghiên cứu khoa học sinh viên NEU, 2023","Second Prize, NEU Student Scientific Research Award, 2023")}</h3><p>${T("Khảo sát định lượng 359 người, hồi quy SPSS về nhận thức an toàn khi dùng ví điện tử. Ngoài ra mình từng quản lý hơn 75 cộng tác viên ở một hoạt động ngoại khóa (GYC).","Quantitative study with 359 respondents, SPSS regression on perceived safety of e-wallets. I also managed 75+ collaborators in an extracurricular activity (GYC).")}</p></div>
-<div class="w4"><h5>Game Systems Exploration</h5><h3>${T("Vì sao mình muốn sang ngành game","Why I want to move into games")}</h3><p><a class="lnk" href="#game">${T("Xem phân tích Currency Wars →","See the Currency Wars analysis →")}</a><br>${T("Mình chơi các game dịch vụ lâu dài như Honkai: Star Rail, Genshin Impact, Fate/Grand Order, Dead by Daylight. Điều mình để ý: sự kiện, tiền tệ và banner giới hạn kéo người chơi quay lại mỗi ngày thế nào, và cân bằng được chỉnh ra sao trong game đồng đội hoặc game bất đối xứng. Đây là phân tích cá nhân, không phải dự án cho nhà phát hành. ","I play live-service games such as Honkai: Star Rail, Genshin Impact, Fate/Grand Order and Dead by Daylight. I pay attention to how events, currencies and limited banners bring players back daily, and how balance is tuned in team and asymmetric games. This is personal analysis, not a project for a publisher. ")}</p></div>
-<div><h5>Lessons & Reflections</h5><details class="more"><summary>${T("3 điều mình làm chưa tốt ở một buổi khảo sát","3 things I did not do well in one discovery meeting")}</summary>${MI.map(([t,d,n])=>`<p style="margin:8px 0"><b>${t}.</b> ${d}<br><span style="color:var(--acc)">→ ${n}</span></p>`).join("")}</details></div>`;
-
- /* Contact */
- $("#cnote").textContent=T("Mình đang tìm các vị trí thiên về vận hành và chiến lược, nơi mình được sở hữu kết quả đo được.","I am looking for operations and strategy roles where I own measurable results.");
- $("#cbtn").innerHTML=`<a class="btn" href="mailto:${LINKS.email}">${LINKS.email}</a><a class="btn o" href="${LINKS.linkedin}" target="_blank" rel="noopener">LinkedIn</a><a class="btn o" href="${LINKS.cv}" target="_blank" rel="noopener">${T("Tải CV (PDF)","Download CV (PDF)")}</a>${LINKS.drive?`<a class="btn o" href="${LINKS.drive}" target="_blank" rel="noopener">${T("Xem toàn bộ tài liệu minh chứng","View All Supporting Documents")}</a>`:""}`;
-}
-$("#fb").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(b){curG=b.dataset.g;renderArch()}});
-$("#langbtn").addEventListener("click",()=>{const op=[...document.querySelectorAll("details")].map(d=>d.open);LANG=LANG==="vi"?"en":"vi";try{localStorage.setItem("lang",LANG)}catch(e){}renderAll();document.querySelectorAll("details").forEach((d,i)=>{if(op[i])d.open=true})});
-function openHash(){const t=location.hash&&document.querySelector(location.hash);if(t&&t.tagName==="DETAILS"){t.open=true;t.scrollIntoView()}}
-addEventListener("hashchange",openHash);
-document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#cs-"]');if(a){const t=document.querySelector(a.getAttribute("href"));if(t)t.open=true}});
-renderAll();
-openHash();
-</script>
-</body>
-</html>
+</script></body></html>
